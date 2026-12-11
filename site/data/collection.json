@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-10T01:34:21.032146+00:00",
+  "checked_at": "2026-12-11T04:29:56.690709+00:00",
   "sources": [
     {
       "name": "EIA energy security",
       "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-      "checked_at": "2026-12-10T01:34:21.032146+00:00",
+      "checked_at": "2026-12-11T04:29:56.690709+00:00",
       "status": "Retrieved; not reviewed",
-      "hash": "997f445233fb1090cc9f2fca1c420c60960a4cd2bbb45bae36e95b043b38138c",
-      "last_success": "2026-12-10T01:34:21.032146+00:00"
+      "hash": "d18119bbc62d8ec56a38dd8974f82490dd066cf4fbcb84a02975d32c14bb44b9",
+      "last_success": "2026-12-11T04:29:56.690709+00:00"
     },
     {
       "name": "IAEA Iran updates",
       "url": "https://www.iaea.org/newscenter/focus/iran",
-      "checked_at": "2026-12-10T01:34:21.032146+00:00",
+      "checked_at": "2026-12-11T04:29:56.690709+00:00",
       "status": "Collection failed",
       "error": "HTTP Error 403: Forbidden",
       "hash": null,
@@ -21,7 +21,7 @@
     {
       "name": "IAEA Board reports on Iran",
       "url": "https://www.iaea.org/newscenter/focus/iran/iaea-and-iran-iaea-board-reports",
-      "checked_at": "2026-12-10T01:34:21.032146+00:00",
+      "checked_at": "2026-12-11T04:29:56.690709+00:00",
       "status": "Collection failed",
       "error": "HTTP Error 403: Forbidden",
       "hash": null,
@@ -30,10 +30,10 @@
     {
       "name": "UKMTO notices",
       "url": "https://www.ukmto.org/",
-      "checked_at": "2026-12-10T01:34:21.032146+00:00",
+      "checked_at": "2026-12-11T04:29:56.690709+00:00",
       "status": "Retrieved; not reviewed",
-      "hash": "793f10b675d470af26193d9fef7843c34318217c9257a253a2798560e5bd8492",
-      "last_success": "2026-12-10T01:34:21.032146+00:00"
+      "hash": "028eeb6c61ba86e4a8f368be9b5ded6437214115a32d63098f02f972b15b4278",
+      "last_success": "2026-12-11T04:29:56.690709+00:00"
     }
   ],
   "candidates": [
@@ -346,6 +346,22 @@
       "url": "https://www.ukmto.org/",
       "hash": "793f10b675d470af26193d9fef7843c34318217c9257a253a2798560e5bd8492",
       "detected_at": "2026-12-10T01:34:21.032146+00:00",
+      "status": "pending",
+      "note": "Page bytes changed or first retrieval. May be navigation or layout only."
+    },
+    {
+      "name": "EIA energy security",
+      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+      "hash": "d18119bbc62d8ec56a38dd8974f82490dd066cf4fbcb84a02975d32c14bb44b9",
+      "detected_at": "2026-12-11T04:29:56.690709+00:00",
+      "status": "pending",
+      "note": "Page bytes changed or first retrieval. May be navigation or layout only."
+    },
+    {
+      "name": "UKMTO notices",
+      "url": "https://www.ukmto.org/",
+      "hash": "028eeb6c61ba86e4a8f368be9b5ded6437214115a32d63098f02f972b15b4278",
+      "detected_at": "2026-12-11T04:29:56.690709+00:00",
       "status": "pending",
       "note": "Page bytes changed or first retrieval. May be navigation or layout only."
     }
