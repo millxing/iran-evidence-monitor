@@ -38,7 +38,7 @@
     <dl class="facts">
       <div><dt>Baseline</dt><dd>12 Nov 2026</dd></div>
       <div><dt>Levels recorded</dt><dd id="lastAssessment">—</dd></div>
-      <div><dt>Sources checked</dt><dd><a href="#coverage" id="collectionStatus">—</a></dd></div>
+      <div><dt>Last AI review</dt><dd><a href="#coverage" id="reviewDate">—</a></dd></div>
     </dl>
   </div>
 </header>
@@ -211,11 +211,16 @@
   </section>
 
   <section id="coverage" aria-labelledby="cov-h" class="ref">
-    <h2 id="cov-h">Coverage</h2>
-    <p class="sub">Data gaps and limits.</p>
-    <div id="gaps"></div>
-    <h3>Source checks</h3>
-    <div id="queue"></div>
+    <h2 id="cov-h">Research coverage</h2>
+    <div id="weeklyReview"></div>
+    <h3>Daily data updates</h3>
+    <p class="caption">The dates distinguish the latest observation from the last successful download. Charts keep the last good data if an update fails.</p>
+    <div id="feedStatus"></div>
+    <details>
+      <summary>Evidence ledger limits</summary>
+      <p class="caption">The weekly review can include newer material than the records used to set the scores.</p>
+      <div id="gaps"></div>
+    </details>
   </section>
 
   <section id="method" aria-labelledby="method-h" class="ref">
@@ -245,7 +250,7 @@
         <h3>Cutoff</h3>
         <p>The baseline closes at 23:59:59 UTC on 12 November 2026. The baseline sources were retrieved on 13 November, so their content on the cutoff date is unconfirmed. The tests were written after the initial events. Later revisions have their own dates and evidence.</p>
         <h3>Updates and limits</h3>
-        <p>“Not machine-verified” marks a record whose source could not be fetched automatically; its content was checked through web research and has no file hash. A daily job detects changes to registered source pages and updates the ship counts. It also updates the Brent price, the open-market rial rate and annual inflation, shown as context only. It does not score evidence. Insurance, treaty and military data are not connected. There is no forecast model.</p>
+        <p>“Not machine-verified” means the automatic download failed. Web research verified the content without a file hash. Each Thursday an AI review checks publications and reports unresolved questions. Changes to scores require owner approval. A separate daily job refreshes the four numerical series for context only. If EIA is unavailable, it tries the same Brent series through FRED. There is no forecast model.</p>
       </div>
     </div>
   </section>
@@ -256,7 +261,8 @@
   <a href="data/monitor.json" download>Claims and evidence (JSON)</a>
   <a href="data/transits.json" download>Ship counts (JSON)</a>
   <a href="data/markets.json" download>Oil price and economy (JSON)</a>
-  <a href="data/collection.json" download>Source checks (JSON)</a>
+  <a href="data/coverage.json" download>Research coverage (JSON)</a>
+  <a href="https://github.com/millxing/iran-evidence-monitor/blob/main/archive/source-checks-2026-12-24.json">Archived page checks</a>
 </div></footer>
 
 <dialog id="detail" aria-labelledby="detailTitle">

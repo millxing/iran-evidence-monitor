@@ -1,22 +1,26 @@
 """Fetch display-only economic context into site/data/markets.json.
 
 Series:
-  brent     Daily Europe Brent spot price, US$/barrel (U.S. EIA).
+  brent     Daily Europe Brent spot price, US$/barrel (U.S. EIA, with FRED as backup).
   rial      Daily open-market US dollar rate in Iranian rials, closing value (tgju.org; unofficial market data).
   inflation Annual consumer-price inflation for Iran, % (World Bank, FP.CPI.TOTL.ZG).
 
 These indicators never score claims or change assessments.
 Each series is fetched on its own. On failure, the previous rows for that series are kept and the error is recorded.
 """
+import csv
 import datetime
+import io
 import json
 import pathlib
 import re
+import subprocess
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'site/data/markets.json'
 START = '2019-01-01'
+FRED_CSV = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU'
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; IranEvidenceMonitor/1.0; public research)'}
 MON = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 
@@ -74,6 +78,47 @@ def brent():
     return check_daily(rows, 5, 500)
 
 
+def fred_brent():
+    # curl is available on both the Mac and the Linux runner. urllib timed out on this CSV.
+    result = subprocess.run(
+        ['curl', '--disable', '-fsSL', '--max-time', '60', '--retry', '1', FRED_CSV],
+        capture_output=True, text=True, timeout=130,
+    )
+    if result.returncode:
+        raise ValueError(result.stderr.strip() or f'curl exited {result.returncode}')
+    reader = csv.DictReader(io.StringIO(result.stdout.lstrip('\ufeff')))
+    if reader.fieldnames != ['observation_date', 'DCOILBRENTEU']:
+        raise ValueError('Unexpected FRED columns')
+    rows = []
+    for row in reader:
+        date, price = row['observation_date'], row['DCOILBRENTEU']
+        if date >= START and price not in ('', '.'):
+            rows.append([date, round(float(price), 2)])
+    return check_daily(rows, 5, 500)
+
+
+def refresh_brent(previous):
+    # Both providers publish the same EIA series. Never replace a complete history with a partial one.
+    known = {d for d, _ in previous.get('rows', [])}
+    errors = []
+    for provider, fetch in [('EIA', brent), ('FRED', fred_brent)]:
+        try:
+            rows = fetch()
+            if known.difference(d for d, _ in rows):
+                raise ValueError('Download omits previously published dates')
+            if rows[-1][0] > datetime.date.today().isoformat():
+                raise ValueError('Future observation')
+            series = dict(META['brent'], rows=rows, provider=provider)
+            if provider == 'FRED':
+                series.update(source='U.S. EIA via FRED, Europe Brent spot price (daily)',
+                              url='https://fred.stlouisfed.org/series/DCOILBRENTEU',
+                              fallback_reason=errors[0])
+            return series
+        except Exception as exc:
+            errors.append(f'{provider}: {exc}')
+    raise ValueError(' / '.join(errors))
+
+
 def rial():
     data = json.loads(get('https://api.tgju.org/v1/market/indicator/summary-table-data/price_dollar_rl'))
     rows = []
@@ -99,17 +144,18 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {'note': 'Display-only context. Not scored; never changes a level.'}
-    for key, fetch in (('brent', brent), ('rial', rial), ('inflation', inflation)):
+    for key, fetch in (('brent', refresh_brent), ('rial', rial), ('inflation', inflation)):
         prev = old.get(key, {})
-        s = dict(META[key])
         try:
-            s['rows'] = fetch()
+            s = fetch(prev) if key == 'brent' else dict(META[key], rows=fetch())
             s['retrieved_at'] = now
             s['error'] = None
-        except Exception as e:  # keep the last good data; record the failure
-            s['rows'] = prev.get('rows', [])
-            s['retrieved_at'] = prev.get('retrieved_at')
+        except Exception as e:  # keep the last good rows, provider and timestamp together
+            s = dict(META[key], rows=[], retrieved_at=None)
+            s.update(prev)
             s['error'] = f'{now}: {e}'
+        if not s['error'] and s.get('fallback_reason'):
+            print(f"{key}: using FRED after {s['fallback_reason']}")
         out[key] = s
         print(f"{key}: {len(s['rows'])} rows; last {s['rows'][-1][0] if s['rows'] else 'none'}; error {s['error']}")
     OUT.write_text(json.dumps(out, separators=(',', ':')) + '\n')

@@ -31,9 +31,24 @@ Do not amend the historical baseline silently. A historical correction requires 
 
 ## Automation
 
-GitHub Actions checks EIA, IAEA and UKMTO daily at 11:17 UTC (GitHub scheduling may be delayed). It records page hashes, errors, last-success times and changed-page candidates, commits the log, tests and deploys. A changed hash can be a layout change. These are source-watch adapters, not complete news crawlers or quantitative-series parsers. No automatic source update changes confidence. No API keys or paid feeds required. Public-repository scheduled jobs may be disabled by GitHub after 60 days without activity.
+### Daily numerical data
 
-The original PDF is not published. Restricted full-text documents and commercial raw AIS feeds are not redistributed. Source checks retain hashes and metadata, not copyrighted document bodies. Exact excerpts and the small published EIA data row are retained in the ledger. The live EIA source can change; the initial row is preserved in Git.
+GitHub Actions runs at 11:17 UTC and on manual dispatch. It refreshes PortWatch, Brent, the open-market rial rate and annual inflation. It tests the data before committing and publishing. A regular push runs the tests and publishes without collecting. The charts and Research coverage section use the last successful download when a feed fails.
+
+Brent tries EIA first, then the same EIA series via [FRED DCOILBRENTEU](https://fred.stlouisfed.org/series/DCOILBRENTEU) using curl. Missing prices on non-trading days are skipped. The backup must include every previously recorded date. The data file records the provider, any backup reason and the last successful retrieval time. If both providers fail, the prior rows and attribution stay together.
+
+### Weekly research coverage
+
+The weekly AI review in T3 Code runs on Thursdays at 10 a.m. Eastern. It checks actual reports and notices, including IAEA news and Board reports, Iran’s replies, UKMTO/JMIC notices and EIA/IEA flow estimates. It posts findings and proposals in the project thread. Publication of the factual coverage summary is separate from approval of evidence and scores.
+
+After each completed review, update only `site/data/coverage.json` for the public summary. Keep the detailed dated review in the local `reviews/` folder. The Git history of the coverage file preserves earlier summaries.
+
+- Set `completed` to the actual Eastern date and `next_review` to the next scheduled Thursday. An overdue date must stay visible until a review finishes.
+- For each major source, list the latest publication actually reviewed, its release date, a short title and a direct HTTPS link. Identify translations, mirrors or secondary reporting. Retain the last verified citation if a newer report is inaccessible and describe any material gap.
+- List unresolved issues in `gaps`. Put only newly added ledger IDs for the review in `evidence_added`. Use an empty list when there are none. Never infer additions from the number of publications or links.
+- Run the tests, verify the change, publish the coverage file and confirm the live dates. Ledger and score changes follow the separate approval process above.
+
+The 58 page-change notifications through December 24, 2026, are preserved in `archive/source-checks-2026-12-24.json`. Their original status fields describe the retired queue. No daily job adds notifications. Publisher documents, commercial raw AIS feeds and the original project PDF remain outside the site.
 
 ## Known limitations
 

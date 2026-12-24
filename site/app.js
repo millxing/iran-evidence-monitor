@@ -16,7 +16,6 @@ const SHARED_CAVEAT = /\s*Retrospective, provisional analyst judgment using publ
 const phone = window.matchMedia('(max-width: 640px)');
 
 let D;
-let C;
 let T = null;
 
 const levels = (c) => D.assessments.filter((a) => a.claim === c.id);
@@ -543,7 +542,7 @@ function dailyChart(key) {
   const s = M[key];
   $(`#${key}Source`).innerHTML = `Source: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}${ext}</a>. Data to ${fmtDate(last.date)}; retrieved ${fmtDate(s.retrieved_at)}.` +
     (key === 'brent' ? ' The price also moves with OPEC+ decisions and world demand.' : ' A weaker rial can come from sanctions, inflation or war risk.') +
-    (s.error ? ` <span class="tag tag-bad">Last update failed</span>` : '');
+    (s.error ? ` <span class="tag tag-bad">Last update failed</span>` : s.fallback_reason ? ' <a href="#coverage">Using backup</a>' : '');
 }
 
 function inflChart() {
@@ -713,17 +712,80 @@ function historyTable() {
   tableRoles($('#historyRows'));
 }
 
-function coverage() {
+function weeklyReview(review) {
+  const panel = $('#weeklyReview');
+  if (!review) {
+    $('#reviewDate').textContent = 'Unavailable';
+    panel.innerHTML = '<p class="empty">The weekly review could not be loaded.</p>';
+    return;
+  }
+  const { completed, next_review, publications, evidence_added, gaps } = review;
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York' }).format(new Date());
+  const late = next_review < today;
+  $('#reviewDate').textContent = fmtDate(completed);
+  const links = evidence_added.map((id) =>
+    `<a data-ev="${id}" href="#ev-${id}">${id}</a>`).join(', ');
+  const sources = publications.map((p) => `<tr>
+    <td class="lead">${esc(p.source)}</td>
+    <td data-label="Published"><time datetime="${p.published}">${fmtDate(p.published)}</time></td>
+    <td data-label="Publication"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}${ext}</a></td>
+  </tr>`).join('');
+  panel.innerHTML = `<dl class="review-facts">
+    <div><dt>Last completed AI review</dt><dd>${fmtDate(completed)}</dd></div>
+    <div><dt>${late ? 'Review due' : 'Next scheduled review'}</dt>
+      <dd>${fmtDate(next_review)} · 10 a.m. ET ${late ? '<span class="tag tag-warn">Overdue</span>' : ''}</dd></div>
+    <div><dt>Evidence added</dt><dd>${plural(evidence_added.length, 'record')}</dd></div>
+  </dl>
+  ${links ? `<p>New ledger entries · ${links}</p>` : ''}
+  <h3>Open questions</h3>
+  ${gaps.length ? `<ul>${gaps.map((gap) => `<li>${esc(gap)}</li>`).join('')}</ul>` : '<p>No gaps reported this week.</p>'}
+  <details><summary>Latest publications reviewed by source</summary>
+    <p class="caption">These dates show when the documents were released. Only selected findings enter the evidence ledger.</p>
+    <table class="stack"><thead><tr><th scope="col">Source</th><th scope="col">Published</th><th scope="col">Publication</th></tr></thead>
+      <tbody>${sources}</tbody></table>
+  </details>`;
+  tableRoles(panel);
+}
+
+function feedStatus() {
+  const feeds = [
+    ['Hormuz transits', 'IMF PortWatch', T, T?.rows.at(-1)?.date],
+    ['Brent crude', M?.brent?.provider === 'FRED' ? 'EIA via FRED' : 'EIA', M?.brent, M?.brent?.rows.at(-1)?.[0]],
+    ['Open-market rial', 'TGJU', M?.rial, M?.rial?.rows.at(-1)?.[0]],
+    ['Annual inflation', 'World Bank', M?.inflation, M?.inflation?.rows.at(-1)?.[0]],
+  ];
+  const failed = feeds.filter(([, , feed, date]) => !date || feed?.error).length;
+  if (failed) $('#reviewDate').insertAdjacentHTML('beforeend', `<span class="fail">${failed} data update${failed === 1 ? '' : 's'} failed</span>`);
+  const rows = feeds.map(([name, source, feed, date]) => {
+    const warning = feed?.error || feed?.fallback_reason;
+    const state = !date ? 'Unavailable' : feed.error ? 'Update failed' : warning ? 'Backup in use' : 'Updated';
+    const style = !date || feed.error ? 'bad' : warning ? 'warn' : 'ok';
+    const when = typeof date === 'number' ? date : fmtDate(date);
+    return `<tr><td class="lead">${name}<div class="caption">${source}</div></td>
+      <td data-label="Latest observation">${when}</td>
+      <td data-label="Last download">${fmtDate(feed?.retrieved_at)}</td>
+      <td data-label="Status"><span class="tag tag-${style}">${state}</span>
+        ${warning ? `<details class="caption feed-message"><summary>${feed.error ? 'Error details' : 'Why FRED?'}</summary>${esc(warning)}</details>` : ''}</td></tr>`;
+  }).join('');
+  $('#feedStatus').innerHTML = `<table class="stack"><thead><tr><th scope="col">Series</th><th scope="col">Latest observation</th>
+    <th scope="col">Last download</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+  tableRoles($('#feedStatus'));
+}
+
+async function optionalData(name) {
+  try {
+    const result = await fetch(`data/${name}.json`);
+    return result.ok ? await result.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+function coverage(review) {
   $('#gaps').innerHTML = `<table class="stack gaps-table"><thead><tr><th scope="col">Data</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>${D.gaps.map((g) => `<tr><td class="lead">${esc(g.name)}</td><td class="g-state">${esc(g.state)}</td><td>${esc(g.detail)}</td></tr>`).join('')}</tbody></table>`;
-  const pending = C.candidates.filter((c) => c.status === 'pending').length;
-  const failed = C.sources.filter((s) => /fail/i.test(s.status)).length;
-  $('#queue').innerHTML = `<p class="sub">${C.checked_at ? `Checked ${fmtDate(C.checked_at)}.` : 'Not yet run.'} ${C.sources.length - failed} of ${C.sources.length} sources retrieved. ${plural(pending, 'page')} awaiting review (changed or retrieved for the first time). A page is not new evidence until a reviewer adds it.</p>
-    <table class="stack"><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Last success</th></tr></thead><tbody>
-    ${C.sources.map((s) => `<tr><td class="lead"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}${ext}</a></td><td>${statusTag(s.status)}${s.error ? ` <span class="caption">${esc(s.error)}</span>` : ''}</td><td data-label="Last success">${s.last_success ? fmtDate(s.last_success) : 'Never'}</td></tr>`).join('')}
-    </tbody></table>`;
   tableRoles($('#gaps'));
-  tableRoles($('#queue'));
-  $('#collectionStatus').innerHTML = C.checked_at ? `${fmtDate(C.checked_at)}${failed ? `<span class="fail">${failed} failed</span>` : ''}` : 'Not yet run';
+  weeklyReview(review);
+  feedStatus();
 }
 
 function csv() {
@@ -776,10 +838,9 @@ try {
   const r = await fetch('data/monitor.json');
   if (!r.ok) throw Error('Data unavailable');
   D = await r.json();
-  const [cr, tr, mr] = await Promise.all(['collection', 'transits', 'markets'].map((n) => fetch(`data/${n}.json`).catch(() => null)));
-  C = cr && cr.ok ? await cr.json() : { sources: [], candidates: [] };
-  T = tr && tr.ok ? prepTransits(await tr.json()) : null;
-  M = mr && mr.ok ? await mr.json() : null;
+  const [review, transits, markets] = await Promise.all(['coverage', 'transits', 'markets'].map(optionalData));
+  T = transits ? prepTransits(transits) : null;
+  M = markets;
   $('#claimSelect').insertAdjacentHTML('beforeend', D.claims.map((c) => `<option value="${c.id}">${c.id} ${esc(c.title)}</option>`).join(''));
   $('#lastAssessment').textContent = fmtDate(D.assessments.map((a) => a.recorded_at || a.date).sort().at(-1));
   cards();
@@ -789,7 +850,7 @@ try {
   economy();
   scenario();
   historyTable();
-  coverage();
+  coverage(review);
   trackSections();
   document.documentElement.setAttribute('data-ready', '');
 

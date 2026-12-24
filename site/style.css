@@ -274,6 +274,18 @@ section.ref { padding: 36px 0; }
 .hist details { margin: 0; }
 .hist summary { font-size: var(--fs-s); }
 
+/* Research coverage */
+.review-facts { display: flex; gap: 12px 36px; flex-wrap: wrap; margin: 16px 0; }
+.review-facts dt { color: var(--muted); font-size: var(--fs-s); }
+.review-facts dd { font-weight: 600; margin: 2px 0 0; }
+#weeklyReview ul { margin: 8px 0 0; padding-left: 20px; }
+#weeklyReview li + li { margin-top: 5px; }
+#coverage .stack { overflow-wrap: anywhere; }
+#coverage time { white-space: nowrap; }
+#coverage .lead { font-weight: 600; }
+#coverage details { margin-top: 16px; }
+#coverage .feed-message { margin: 2px 0 0; max-width: 36ch; }
+
 /* Method */
 .method { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
 .method h3:first-child { margin-top: 8px; }

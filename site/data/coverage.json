@@ -1,0 +1,117 @@
+{
+  "completed": "2026-12-24",
+  "next_review": "2026-12-31",
+  "evidence_added": [
+    "E011",
+    "E012",
+    "E013",
+    "E014",
+    "E015",
+    "E016",
+    "E017",
+    "E018"
+  ],
+  "publications": [
+    {
+      "source": "UKMTO",
+      "published": "2026-12-24",
+      "title": "Warning 268 · Tanker struck off Oman",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_268-26.pdf#page=1"
+    },
+    {
+      "source": "UKMTO",
+      "published": "2026-12-24",
+      "title": "Warning 267 · Correction identifying a tug as the vessel hit",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26-update_001.pdf?rev=6c3b07f47f6a4a8fac7c40c42db711a5#page=1"
+    },
+    {
+      "source": "Washington Institute",
+      "published": "2026-12-23",
+      "title": "Assessment of Iranian missile production and recovery",
+      "url": "https://www.washingtoninstitute.org/policy-analysis/irans-missile-recovery-and-push-greater-range"
+    },
+    {
+      "source": "United Nations",
+      "published": "2026-12-22",
+      "title": "Talks on safe passage for fertilizer shipments, via Anadolu",
+      "url": "https://mobil.aa.com.tr/en/middle-east/un-reports-clear-progress-in-talks-with-iran-on-strait-of-hormuz-mechanism/4167750"
+    },
+    {
+      "source": "Joint Maritime Information Center",
+      "published": "2026-12-20",
+      "title": "Advisory 124 · Hormuz incidents and assisted crossings",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf#page=1"
+    },
+    {
+      "source": "Reuters",
+      "published": "2026-12-18",
+      "title": "Iran’s economy under sanctions and the blockade",
+      "url": "https://au.investing.com/news/economic-indicators/analysisirans-economy-is-under-siege-but-resisting-collapse-4842989"
+    },
+    {
+      "source": "Statistical Center of Iran",
+      "published": "2026-12-17",
+      "title": "First-half GDP and trade figures, via Anadolu",
+      "url": "https://mobil.aa.com.tr/en/economy/iran-s-economy-contracts-108-in-1st-half-of-iranian-calendar-year-amid-war-us-sanctions/4163028"
+    },
+    {
+      "source": "Iranian foreign minister",
+      "published": "2026-12-17",
+      "title": "Conditions for talks with the US, via Reuters",
+      "url": "https://www.investing.com/news/world-news/iran-says-no-serious-negotiation-process-with-us-underway-5093420"
+    },
+    {
+      "source": "Gulf Cooperation Council",
+      "published": "2026-12-16",
+      "title": "Regional security and defense cooperation",
+      "url": "https://www.gcc-sg.org/en/MediaCenter/News/Pages/news-2026-12-16-3.aspx"
+    },
+    {
+      "source": "International Energy Agency",
+      "published": "2026-12-11",
+      "title": "Oil Market Report · November shipments through Hormuz",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026"
+    },
+    {
+      "source": "US Lead Inspector General",
+      "published": "2026-12-07",
+      "title": "Operation Epic Fury · July–September report to Congress",
+      "url": "https://oig.usaid.gov/sites/default/files/2026-12/OEF_Q4_Sep2026_Final_508.pdf#page=9"
+    },
+    {
+      "source": "IAEA",
+      "published": "2026-11-19",
+      "title": "Safeguards report GOV/2026/63 · November 13 report released November 19, via Iran Watch",
+      "url": "https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf#page=12"
+    },
+    {
+      "source": "Iran, China and Russia",
+      "published": "2026-11-18",
+      "title": "Joint statement to the IAEA Board, via Iran Watch",
+      "url": "https://www.iranwatch.org/library/governments/iran/ministry-foreign-affairs/statement-delegation-russian-federation-behalf-peoples-republic-china-islamic-republic-iran-0"
+    },
+    {
+      "source": "US Energy Information Administration",
+      "published": "2026-11-16",
+      "title": "Table 4 · Revised quarterly Hormuz oil volumes through Q3",
+      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php"
+    },
+    {
+      "source": "Qatar and Turkey",
+      "published": "2026-11-13",
+      "title": "Joint communiqué on the mutual defense agreement",
+      "url": "https://mofa.gov.qa/en/latest-articles/statements/joint-communiqu%C3%A9-of-the-twelfth-session-of-the-supreme-strategic-committee-between-the-state-of-qatar-the-and-republic-of-t%C3%BCrkiye"
+    },
+    {
+      "source": "White House",
+      "published": "2026-03-12",
+      "title": "Statements on US military objectives",
+      "url": "https://www.whitehouse.gov/releases/2026/03/operation-epic-fury-decisive-american-power-to-crush-irans-terror-regime/?cst="
+    }
+  ],
+  "gaps": [
+    "The IAEA report documents access at Bushehr. The status of the enriched uranium stockpile remains unverified.",
+    "The December 24 UKMTO notices do not identify who was responsible for the strikes off Oman.",
+    "Quarterly oil estimates cannot establish 30 consecutive days of disruption. Public tracking misses some ships."
+  ]
+}
