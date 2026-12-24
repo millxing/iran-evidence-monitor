@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-23T17:57:11.196786+00:00",
+  "checked_at": "2026-12-24T17:49:36.747349+00:00",
   "sources": [
     {
       "name": "EIA energy security",
       "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-      "checked_at": "2026-12-23T17:57:11.196786+00:00",
+      "checked_at": "2026-12-24T17:49:36.747349+00:00",
       "status": "Collection failed",
       "error": "HTTP Error 403: Forbidden",
       "hash": "211474429c9b7e3945beca94f88cdc80216455323de89ccd1e85a27672a8fa7b",
@@ -13,7 +13,7 @@
     {
       "name": "IAEA Iran updates",
       "url": "https://www.iaea.org/newscenter/focus/iran",
-      "checked_at": "2026-12-23T17:57:11.196786+00:00",
+      "checked_at": "2026-12-24T17:49:36.747349+00:00",
       "status": "Collection failed",
       "error": "HTTP Error 403: Forbidden",
       "hash": null,
@@ -22,7 +22,7 @@
     {
       "name": "IAEA Board reports on Iran",
       "url": "https://www.iaea.org/newscenter/focus/iran/iaea-and-iran-iaea-board-reports",
-      "checked_at": "2026-12-23T17:57:11.196786+00:00",
+      "checked_at": "2026-12-24T17:49:36.747349+00:00",
       "status": "Collection failed",
       "error": "HTTP Error 403: Forbidden",
       "hash": null,
@@ -31,10 +31,10 @@
     {
       "name": "UKMTO notices",
       "url": "https://www.ukmto.org/",
-      "checked_at": "2026-12-23T17:57:11.196786+00:00",
+      "checked_at": "2026-12-24T17:49:36.747349+00:00",
       "status": "Retrieved; not reviewed",
-      "hash": "024d7ab7b642f9b0d70db2fc626b7c65e79e11c56d53ab6ec37f4007b6a617c2",
-      "last_success": "2026-12-23T17:57:11.196786+00:00"
+      "hash": "4856bcb84671a28d1b8b6375a29cf76b088af82a52eb2f14faa268e0d51fd3a9",
+      "last_success": "2026-12-24T17:49:36.747349+00:00"
     }
   ],
   "candidates": [
@@ -491,6 +491,14 @@
       "url": "https://www.ukmto.org/",
       "hash": "024d7ab7b642f9b0d70db2fc626b7c65e79e11c56d53ab6ec37f4007b6a617c2",
       "detected_at": "2026-12-23T17:57:11.196786+00:00",
+      "status": "pending",
+      "note": "Page bytes changed or first retrieval. May be navigation or layout only."
+    },
+    {
+      "name": "UKMTO notices",
+      "url": "https://www.ukmto.org/",
+      "hash": "4856bcb84671a28d1b8b6375a29cf76b088af82a52eb2f14faa268e0d51fd3a9",
+      "detected_at": "2026-12-24T17:49:36.747349+00:00",
       "status": "pending",
       "note": "Page bytes changed or first retrieval. May be navigation or layout only."
     }
