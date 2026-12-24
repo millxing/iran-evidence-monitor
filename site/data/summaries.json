@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-24",
+    "lead": "Iran can still disrupt shipping through the Strait of Hormuz, but the evidence suggests it has lost strategic power overall.",
+    "paragraphs": [
+      "US and Israeli strikes damaged Iranian missile plants, yet Tehran continued to set conditions for negotiations. That lends some support to Robert Pape’s argument about the limits of airpower.",
+      "Iran’s leverage has limits, too. Despite continued harassment of ships by Iranian forces, oil flows through the strait averaged 11.8 million barrels per day in November, according to the International Energy Agency. The US paused its blockade of Iranian ports in June and reinstated it 26 days later.",
+      "Iran reported that its economy shrank 10.8% from March 21 through September 22 compared with the same period last year. The longer-term balance depends on how quickly Iran can rebuild its military, the state of its nuclear program and how its neighbors respond."
+    ],
+    "sources": [
+      { "label": "Missile damage", "evidence": "E014" },
+      { "label": "Negotiations", "evidence": "E013" },
+      { "label": "Shipping incidents", "evidence": "E017" },
+      { "label": "Oil flows", "evidence": "E016" },
+      { "label": "US blockade", "url": "https://oig.usaid.gov/sites/default/files/2026-12/OEF_Q4_Sep2026_Final_508.pdf#page=7" },
+      { "label": "Iranian GDP", "url": "https://mobil.aa.com.tr/en/economy/iran-s-economy-contracts-108-in-1st-half-of-iranian-calendar-year-amid-war-us-sanctions/4163028" },
+      { "label": "Nuclear inspections", "url": "https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf#page=12" }
+    ]
+  }
+]

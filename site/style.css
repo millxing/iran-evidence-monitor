@@ -160,6 +160,26 @@ th:last-child, td:last-child { padding-right: 0; }
 .table-scroll { overflow-x: auto; }
 tr.changed td { background: var(--hover); }
 
+/* Weekly assessment */
+#executive {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 28px;
+  margin: 14px 0 18px; padding: 18px 0; border-block: 1px solid var(--line);
+}
+.executive-meta h3 { margin: 0; }
+.executive-meta a { display: inline-block; margin-top: 8px; font-size: var(--fs-s); }
+.assessment-copy { max-width: 80ch; }
+.assessment-copy p { margin-bottom: 8px; }
+.assessment-copy .takeaway { font: 600 19px/1.35 var(--serif); }
+.assessment-copy .sources { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; }
+#summaryArchive details { border-top: 1px solid var(--line); padding: 6px 0; }
+#summaryArchive summary { width: auto; }
+#claimSummary { margin: 0; }
+@media (max-width: 900px) {
+  #executive { grid-template-columns: 1fr; }
+  .executive-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+  .executive-meta a, .executive-meta p { margin: 0; }
+}
+
 /* Claims table */
 .claims tbody th, .claims td { padding-top: 14px; padding-bottom: 14px; vertical-align: middle; font-weight: 400; }
 .claims tbody th { width: 40%; text-align: left; }

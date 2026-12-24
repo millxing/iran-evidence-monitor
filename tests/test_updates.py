@@ -34,6 +34,34 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(added), len(set(added)))
         self.assertLessEqual(set(added), {e['id'] for e in ledger if e['collected'] <= review['completed']})
 
+    def test_executive_assessments(self):
+        entries = json.loads((DATA / 'summaries.json').read_text())
+        review = json.loads((DATA / 'coverage.json').read_text())
+        ledger = json.loads((DATA / 'monitor.json').read_text())['evidence']
+        collected = {e['id']: e['collected'] for e in ledger}
+        dates = [entry['date'] for entry in entries]
+        self.assertEqual(dates, sorted(set(dates)))
+        self.assertEqual(dates[0], '2026-12-24')
+        self.assertEqual(dates[-1], review['completed'])
+        for entry in entries:
+            with self.subTest(date=entry['date']):
+                self.assertEqual(datetime.date.fromisoformat(entry['date']).isoformat(), entry['date'])
+                self.assertIsInstance(entry['paragraphs'], list)
+                self.assertTrue(entry['paragraphs'])
+                copy = [entry['lead'], *entry['paragraphs']]
+                self.assertTrue(all(p.strip() for p in copy))
+                self.assertIn(len(' '.join(copy).split()), range(100, 151))
+                self.assertTrue(entry['sources'])
+                for source in entry['sources']:
+                    self.assertTrue(source['label'].strip())
+                    self.assertNotEqual('evidence' in source, 'url' in source)
+                    if 'evidence' in source:
+                        self.assertIn(source['evidence'], collected)
+                        self.assertLessEqual(collected[source['evidence']], entry['date'])
+                    else:
+                        self.assertTrue(source['url'].startswith('https://'))
+                        self.assertTrue(urlsplit(source['url']).hostname)
+
     def test_page_checks_archived(self):
         archive = markets.ROOT / 'archive/source-checks-2026-12-24.json'
         self.assertEqual(len(json.loads(archive.read_text())['candidates']), 58)

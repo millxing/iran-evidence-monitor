@@ -39,14 +39,23 @@ Brent tries EIA first, then the same EIA series via [FRED DCOILBRENTEU](https://
 
 ### Weekly research coverage
 
-The weekly AI review in T3 Code runs on Thursdays at 10 a.m. Eastern. It checks actual reports and notices, including IAEA news and Board reports, Iran’s replies, UKMTO/JMIC notices and EIA/IEA flow estimates. It posts findings and proposals in the project thread. Publication of the factual coverage summary is separate from approval of evidence and scores.
+The weekly AI review in T3 Code runs on Thursdays at 10 a.m. Eastern. It checks actual reports and notices, including IAEA news and Board reports, Iran’s replies, UKMTO/JMIC notices and EIA/IEA flow estimates. It posts findings and proposals in the project thread. The public executive assessment is labeled as AI judgment. Changes to the evidence ledger and claim scores still require separate approval.
 
-After each completed review, update only `site/data/coverage.json` for the public summary. Keep the detailed dated review in the local `reviews/` folder. The Git history of the coverage file preserves earlier summaries.
+After each completed review, publish the two files below together. Keep the detailed dated report and proposals in the local `reviews/` folder.
+
+**Research coverage** (`site/data/coverage.json`)
 
 - Set `completed` to the actual Eastern date and `next_review` to the next scheduled Thursday. An overdue date must stay visible until a review finishes.
 - For each major source, list the latest publication actually reviewed, its release date, a short title and a direct HTTPS link. Identify translations, mirrors or secondary reporting. Retain the last verified citation if a newer report is inaccessible and describe any material gap.
 - List unresolved issues in `gaps`. Put only newly added ledger IDs for the review in `evidence_added`. Use an empty list when there are none. Never infer additions from the number of publications or links.
-- Run the tests, verify the change, publish the coverage file and confirm the live dates. Ledger and score changes follow the separate approval process above.
+
+**Executive assessment** (`site/data/summaries.json`)
+
+- Append one entry per completed review, even when scores stay the same. Set `date` to the coverage completion date. Keep the oldest entry first and preserve every published entry and its sources. Skip a duplicate date.
+- Write 100–150 words across a one-sentence `lead` and a list of short `paragraphs`. Explain the overall judgment, what changed or held up, the strongest contrary evidence and what remains uncertain. Distinguish estimates and interpretations from facts. Never add up the six levels.
+- Link the material findings in `sources`. Each item needs a descriptive `label` and either an existing `evidence` ID or a direct HTTPS `url` to a publication reviewed that week.
+
+Run the tests and check that all earlier entries match the published archive. Publish only these two files and verify both live dates, the newest assessment and the history.
 
 The 58 page-change notifications through December 24, 2026, are preserved in `archive/source-checks-2026-12-24.json`. Their original status fields describe the retired queue. No daily job adds notifications. Publisher documents, commercial raw AIS feeds and the original project PDF remain outside the site.
 

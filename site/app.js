@@ -82,6 +82,35 @@ function bar(level, base) {
   </svg><div class="bar-axis" aria-hidden="true"><span>−5</span><span>0</span><span>+5</span></div>`;
 }
 
+function assessmentCopy(entry) {
+  const links = entry.sources.map(({ label, evidence, url }) => {
+    if (evidence) return `<a href="#ev-${esc(evidence)}" data-ev="${esc(evidence)}">${esc(label)}</a>`;
+    if (!url?.startsWith('https://')) return esc(label);
+    return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}${ext}</a>`;
+  });
+  return `<p class="takeaway">${esc(entry.lead)}</p>
+    ${entry.paragraphs.map((text) => `<p>${esc(text)}</p>`).join('')}
+    <p class="caption sources">Sources ${links.join(' ')}</p>`;
+}
+
+function executiveAssessments(entries) {
+  if (!Array.isArray(entries) || !entries.length) {
+    $('#executive').hidden = true;
+    return;
+  }
+  const latest = entries.at(-1);
+  $('#executiveDate').innerHTML = `<time datetime="${esc(latest.date)}">${fmtDate(latest.date)}</time> · AI judgment`;
+  $('#executiveBody').innerHTML = assessmentCopy(latest);
+  const archive = $('#summaryArchive');
+  archive.hidden = false;
+  archive.innerHTML = `<h3>Weekly executive assessments</h3>
+    <p class="caption">Each AI judgment reflects the evidence available that week. The table above tracks score changes separately.</p>
+    ${[...entries].reverse().map((entry) => `<details>
+      <summary>${fmtDate(entry.date)}${entry === latest ? ' · Latest' : ''}</summary>
+      <div class="assessment-copy">${assessmentCopy(entry)}</div>
+    </details>`).join('')}`;
+}
+
 function claimSummary() {
   const cur = D.claims.map((c) => current(c).level);
   const pos = cur.filter((v) => v > 0).length, neg = cur.filter((v) => v < 0).length, zero = cur.length - pos - neg;
@@ -838,7 +867,9 @@ try {
   const r = await fetch('data/monitor.json');
   if (!r.ok) throw Error('Data unavailable');
   D = await r.json();
-  const [review, transits, markets] = await Promise.all(['coverage', 'transits', 'markets'].map(optionalData));
+  const [review, transits, markets, summaries] = await Promise.all(
+    ['coverage', 'transits', 'markets', 'summaries'].map(optionalData)
+  );
   T = transits ? prepTransits(transits) : null;
   M = markets;
   $('#claimSelect').insertAdjacentHTML('beforeend', D.claims.map((c) => `<option value="${c.id}">${c.id} ${esc(c.title)}</option>`).join(''));
@@ -851,6 +882,7 @@ try {
   scenario();
   historyTable();
   coverage(review);
+  executiveAssessments(summaries);
   trackSections();
   document.documentElement.setAttribute('data-ready', '');
 

@@ -4,7 +4,7 @@
 
 The owner approved H1 at +1 and H2 at +3 under the existing tests. H3 is −1, H4 is −1, H5 is +1 and H6 is −2. The ledger now includes E001–E018. Use the live ledger for later revisions.
 
-The daily job now updates only the four numerical feeds. The Thursday review maintains the public research coverage summary in `site/data/coverage.json` under the owner’s authorization. The 58 old notifications remain in `archive/source-checks-2026-12-24.json`. See README for the current process, including the FRED backup. The notes below describe the November 13 design pass and its historical state.
+The daily job now updates only the four numerical feeds. The Thursday review publishes research coverage in `site/data/coverage.json` and appends a sourced AI executive assessment to `site/data/summaries.json` each week. Claims shows the latest assessment and History preserves every edition. Score and ledger changes still require owner approval. The 58 old notifications remain in `archive/source-checks-2026-12-24.json`. See README for the current process, including the FRED backup. The notes below describe the November 13 design pass and its historical state.
 
 ## November 13, 2026 design handoff
 

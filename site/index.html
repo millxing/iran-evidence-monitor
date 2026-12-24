@@ -59,8 +59,17 @@
   <p class="notice" role="note"><strong>Provisional.</strong> The owner signed off on the AI proposals for H1, H2, H3 and H5. H4 and H6 remain AI drafts. No level has had expert review. Levels show the direction and strength of the evidence. Missing evidence does not count against a claim.</p>
 
   <section id="claims" aria-labelledby="claims-h">
+    <h2 id="claims-h">Claims</h2>
+    <article id="executive" aria-labelledby="executive-h">
+      <div class="executive-meta">
+        <h3 id="executive-h">Executive assessment</h3>
+        <p class="caption" id="executiveDate"></p>
+        <a href="#summaryArchive">Assessment history</a>
+      </div>
+      <div class="assessment-copy" id="executiveBody"></div>
+    </article>
     <div class="section-head">
-      <h2 id="claims-h">Claims</h2>
+      <p id="claimSummary" class="sub" role="status"></p>
       <label class="control">Show
         <select id="claimFilter">
           <option value="all">All claims</option>
@@ -69,7 +78,6 @@
         </select>
       </label>
     </div>
-    <p id="claimSummary" class="sub" role="status"></p>
     <div id="claimTable"><p class="empty" id="loadMsg">Loading data…</p></div>
     <p id="claimKey" class="caption"></p>
   </section>
@@ -208,6 +216,7 @@
     </div>
     <p id="historyNote" class="sub"></p>
     <div id="historyRows"></div>
+    <div id="summaryArchive" hidden></div>
   </section>
 
   <section id="coverage" aria-labelledby="cov-h" class="ref">
@@ -250,7 +259,8 @@
         <h3>Cutoff</h3>
         <p>The baseline closes at 23:59:59 UTC on 12 November 2026. The baseline sources were retrieved on 13 November, so their content on the cutoff date is unconfirmed. The tests were written after the initial events. Later revisions have their own dates and evidence.</p>
         <h3>Updates and limits</h3>
-        <p>“Not machine-verified” means the automatic download failed. Web research verified the content without a file hash. Each Thursday an AI review checks publications and reports unresolved questions. Changes to scores require owner approval. A separate daily job refreshes the four numerical series for context only. If EIA is unavailable, it tries the same Brent series through FRED. There is no forecast model.</p>
+        <p>Each Thursday the AI review produces a dated executive assessment, even when the six levels stay the same. It offers an interpretation of the evidence. Only the owner can approve score changes. <a href="#summaryArchive">Assessment history</a> preserves the original text and sources for each week.</p>
+        <p>“Not machine-verified” means the automatic download failed. Web research verified the content without a file hash. A separate daily job refreshes the four numerical series for context only. If EIA is unavailable, it tries the same Brent series through FRED. There is no forecast model.</p>
       </div>
     </div>
   </section>
@@ -262,6 +272,7 @@
   <a href="data/transits.json" download>Ship counts (JSON)</a>
   <a href="data/markets.json" download>Oil price and economy (JSON)</a>
   <a href="data/coverage.json" download>Research coverage (JSON)</a>
+  <a href="data/summaries.json" download>Executive assessments (JSON)</a>
   <a href="https://github.com/millxing/iran-evidence-monitor/blob/main/archive/source-checks-2026-12-24.json">Archived page checks</a>
 </div></footer>
 
