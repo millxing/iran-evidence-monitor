@@ -3,7 +3,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('review',ROOT/'scripts/review.py');review=importlib.util.module_from_spec(spec);spec.loader.exec_module(review)
 class MonitorTests(unittest.TestCase):
  def setUp(self):self.d=json.loads((ROOT/'site/data/monitor.json').read_text())
- def record(self):return dict(action='assess',claim='H2',approved=True,reviewer='Test reviewer',rationale='Test rationale',level=3,evidence=['E001'],date='2026-11-14',uncertainty='High')
+ def record(self):
+  latest=max(a['date'] for a in self.d['assessments'] if a['claim']=='H2')
+  return dict(action='assess',claim='H2',approved=True,reviewer='Test reviewer',rationale='Test rationale',level=3,evidence=['E001'],date=latest,uncertainty='High')
  def test_unique_ids_and_references(self):
   ids=[e['id'] for e in self.d['evidence']];self.assertEqual(len(ids),len(set(ids)))
   for a in self.d['assessments']:
@@ -15,19 +17,37 @@ class MonitorTests(unittest.TestCase):
     for e in self.d['evidence']:
      if e['id'] in a['evidence']:self.assertLessEqual(e['published'],a['date']);self.assertLessEqual(e['observed'],a['date'])
  def test_unapproved_test_blocks_update(self):
-  with self.assertRaises(AssertionError):review.apply(self.d,self.record())
+  self.d['claims'][1]['status']='draft'
+  with self.assertRaisesRegex(AssertionError,'Approve the test first'):review.apply(self.d,self.record())
  def test_append_only_assessment(self):
   self.d['claims'][1]['status']='approved';old=copy.deepcopy(self.d['assessments']);review.apply(self.d,self.record());self.assertEqual(self.d['assessments'][:-1],old)
  def test_future_source_rejected(self):
-  self.d['claims'][1]['status']='approved';self.d['evidence'][0]['published']='2027-01-01'
-  with self.assertRaises(AssertionError):review.apply(self.d,self.record())
+  self.d['claims'][1]['status']='approved';self.d['evidence'][0]['published']='9999-12-31'
+  with self.assertRaisesRegex(AssertionError,'Future evidence'):review.apply(self.d,self.record())
  def test_level_bounds(self):
   self.d['claims'][1]['status']='approved';r=self.record();r['level']=6
   with self.assertRaises(AssertionError):review.apply(self.d,r)
  def test_missing_evidence_rejected(self):
   self.d['claims'][1]['status']='approved';r=self.record();r['evidence']=[]
   with self.assertRaises(AssertionError):review.apply(self.d,r)
- def test_source_series_matches_row(self):self.assertEqual([p['value'] for p in self.d['series']['points']],[20.9,21,21.3,21.6,14.9,4.9])
+ def test_source_series_matches_row(self):
+  series={s['source']:s for s in self.d['series_history']+[self.d['series']]}
+  self.assertEqual([p['value'] for p in series['E001']['points']],[20.9,21,21.3,21.6,14.9,4.9])
+  self.assertEqual(series['E015']['points'][0]['source'],'E001')
+  self.assertEqual([p['value'] for p in series['E015']['points']],[20.9,21.1,21.4,21.6,15,5.1,9.1])
+ def test_december_revisions(self):
+  evidence={e['id']:e for e in self.d['evidence']}
+  self.assertEqual(evidence['E015']['correction_of'],'E001')
+  updates=[a for a in self.d['assessments'] if a['date']=='2026-12-24']
+  self.assertEqual({a['claim']:(a['previous'],a['level']) for a in updates},{'H1':(0,1),'H2':(2,3)})
+  for a in updates:
+   self.assertTrue(a['approved'] and not a['baseline'])
+   self.assertIn('not expert-reviewed',a['reviewer'])
+   self.assertTrue(a['evidence'])
+   for key in a['evidence']:
+    e=evidence[key]
+    self.assertIn(a['claim'],e['claims'])
+    self.assertLessEqual(max(e['observed'],e['published']),a['date'])
  def test_per_claim_directions(self):
   allowed={'Potential support','Potential challenge','Uncertainty only'}
   for e in self.d['evidence']:

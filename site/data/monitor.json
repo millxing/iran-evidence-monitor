@@ -13,10 +13,12 @@
       "version": 1,
       "baseline": "2026-11-12",
       "horizon": "2027-11-13",
-      "status": "draft",
+      "status": "approved",
       "owner": "millxing",
       "attribution": "Report-derived hypothesis; not a verified direct quotation from Pape.",
-      "plain": "Strikes alone seldom force Iran to meet its attackers' maximum political demands."
+      "plain": "Strikes alone seldom force Iran to meet its attackers' maximum political demands.",
+      "approved_by": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "approved_at": "2026-12-24T22:13:03.228116+00:00"
     },
     {
       "id": "H2",
@@ -30,9 +32,11 @@
       "version": 1,
       "baseline": "2026-11-12",
       "horizon": "2027-11-13",
-      "status": "draft",
+      "status": "approved",
       "owner": "millxing",
-      "attribution": "Report-derived hypothesis; not a verified direct quotation from Pape."
+      "attribution": "Report-derived hypothesis; not a verified direct quotation from Pape.",
+      "approved_by": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "approved_at": "2026-12-24T22:13:03.228126+00:00"
     },
     {
       "id": "H3",
@@ -230,6 +234,45 @@
       "recorded_at": "2026-11-14T01:31:16.944591+00:00",
       "baseline": false,
       "previous": 0
+    },
+    {
+      "claim": "H1",
+      "level": 1,
+      "uncertainty": "High; one ongoing campaign with several stated aims",
+      "evidence": [
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E018"
+      ],
+      "rationale": "The US demanded unconditional surrender in March. Iran was still bargaining in September and setting conditions in December. That offers slight support for limits on coercion. Strikes damaged missile plants and may have advanced narrower military aims. Sanctions and the blockade complicate attribution. One ongoing campaign cannot establish how often strikes succeed or settle the 180-day test.",
+      "reviewer": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "date": "2026-12-24",
+      "approved": true,
+      "version": 1,
+      "recorded_at": "2026-12-24T22:13:03.228132+00:00",
+      "baseline": false,
+      "previous": 0
+    },
+    {
+      "claim": "H2",
+      "level": 3,
+      "uncertainty": "High; the share of disruption attributable to Iran is uncertain",
+      "evidence": [
+        "E015",
+        "E016",
+        "E017",
+        "E012"
+      ],
+      "rationale": "Iranian interference continued despite US assistance to shipping. Separately, EIA estimates put Q3 oil passage 42% below the prior four-quarter average. Together these support a moderate rating. Many assisted crossings succeeded and flows recovered. Rerouting, production changes and tracking gaps also matter. Quarterly data cannot establish the full 30-day test.",
+      "reviewer": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "date": "2026-12-24",
+      "approved": true,
+      "version": 1,
+      "recorded_at": "2026-12-24T22:13:03.228144+00:00",
+      "baseline": false,
+      "previous": 2
     }
   ],
   "evidence": [
@@ -514,12 +557,237 @@
       "hash": "b3b06b2df8c159179c5e85afb4adc0f4225297fc705510e72c4accf9b97c82f3",
       "retrieved_at": "2026-11-13T23:55:00+00:00",
       "retrieval_note": "Page bytes hashed on retrieval; news pages change, so the hash records this copy only."
+    },
+    {
+      "id": "E011",
+      "claims": [
+        "H1"
+      ],
+      "title": "Trump publicly demands unconditional surrender",
+      "publisher": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/world-news/trump-says-there-will-be-no-deal-with-iran-except-unconditional-surrender-4547104",
+      "document": "Washington dispatch, March 6",
+      "published": "2026-03-06",
+      "observed": "2026-03-06",
+      "collected": "2026-12-24",
+      "type": "Reported government statement",
+      "direction": "Uncertainty only",
+      "cluster": "us-campaign-aims-2026",
+      "reliability": "Contemporaneous reporting of a public statement by the US president.",
+      "excerpt": "unconditional surrender",
+      "rationale": "This sets a high bar for judging political compliance. The later negotiations in E012 and E013 provide evidence about the response.",
+      "confounders": "Public demands can be bargaining positions. US officials also described narrower military aims in E018.",
+      "missingness": "A public demand does not establish how long it remained a condition for a settlement.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Publicly stated US political demand",
+      "correction_of": null,
+      "hash": null,
+      "retrieval_error": "HTTP 403",
+      "retrieval_note": "Content checked through web research on 24 December 2026."
+    },
+    {
+      "id": "E012",
+      "claims": [
+        "H1",
+        "H2"
+      ],
+      "title": "US report documents bargaining and successful assisted crossings",
+      "publisher": "Lead Inspector General for Operation Epic Fury",
+      "url": "https://oig.usaid.gov/sites/default/files/2026-12/OEF_Q4_Sep2026_Final_508.pdf#page=9",
+      "document": "July\u2013September 2026 report to Congress, PDF pages 7\u20139",
+      "published": "2026-12-07",
+      "observed": "2026-09-30",
+      "collected": "2026-12-24",
+      "type": "Official operational report",
+      "direction": "Potential support",
+      "cluster": "us-gulf-operations-2026",
+      "reliability": "Report to Congress drawing on US military and diplomatic accounts. The assisted transit figures share a US source with E017.",
+      "excerpt": "nearly 98 percent of all commercial ships that completed U.S.-coordinated Strait of Hormuz transits did so safely and without incident",
+      "rationale": "On September 22, Iran offered to reopen the strait in return for relief. The US rejected the offer. This is evidence of continued bargaining. Successful assisted crossings during the quarter also show that countermeasures worked for many ships.",
+      "confounders": "The two governments were also negotiating over sanctions and the blockade. Ships that crossed may have faced less risk than those that stayed away.",
+      "missingness": "The safety rate covers completed US-coordinated transits only. It cannot measure lost oil volume.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "US account of negotiations and incident-free assisted transits",
+      "correction_of": null,
+      "hash": "da4f3a97924366c2d9d8361d2cbfc539c06bc65499cc39061a697297a127b068",
+      "retrieved_at": "2026-12-24T22:11:30.203502+00:00",
+      "directions": {
+        "H1": "Potential support",
+        "H2": "Potential challenge"
+      }
+    },
+    {
+      "id": "E013",
+      "claims": [
+        "H1"
+      ],
+      "title": "Iran reports exchanging messages while maintaining its conditions",
+      "publisher": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/world-news/iran-says-no-serious-negotiation-process-with-us-underway-5093420",
+      "document": "Dubai dispatch on the Iranian foreign minister\u2019s interview",
+      "published": "2026-12-17",
+      "observed": "2026-12-17",
+      "collected": "2026-12-24",
+      "type": "Reported government statement",
+      "direction": "Potential support",
+      "cluster": "iran-official-statements-2026",
+      "reliability": "Reuters reports the minister\u2019s public account of diplomatic contacts.",
+      "excerpt": "Messages have been exchanged between Iran and the United States but there is no serious negotiation process currently",
+      "rationale": "Iran\u2019s foreign minister still described conditions for reopening the strait and resuming talks in December. This weighs against full compliance with the March demand.",
+      "confounders": "Public rhetoric can differ from private positions. The blockade and sanctions were also in effect.",
+      "missingness": "The interview cannot establish the final outcome or isolate the effects of airstrikes.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Iran\u2019s stated negotiating position",
+      "correction_of": null,
+      "hash": null,
+      "retrieval_error": "HTTP 403",
+      "retrieval_note": "Content checked through web research on 24 December 2026."
+    },
+    {
+      "id": "E014",
+      "claims": [
+        "H1"
+      ],
+      "title": "Missile plants suffered damage, but the extent of recovery is uncertain",
+      "publisher": "Washington Institute for Near East Policy",
+      "url": "https://www.washingtoninstitute.org/policy-analysis/irans-missile-recovery-and-push-greater-range",
+      "document": "Farzin Nadimi, Iran\u2019s Missile Recovery and the Push for Greater Range",
+      "published": "2026-12-23",
+      "observed": "2026-12-23",
+      "collected": "2026-12-24",
+      "type": "Secondary analysis",
+      "direction": "Uncertainty only",
+      "cluster": "iran-missile-assessments-2026",
+      "reliability": "Analysis of imagery and outside estimates. Production has not been independently verified.",
+      "excerpt": "little evidence that damaged lines had actually resumed production",
+      "rationale": "Damage to production facilities is consistent with progress on a narrower military aim. It does not tell us whether Iran accepted the wider political demands.",
+      "confounders": "Existing inventories and less visible sites complicate estimates of production.",
+      "missingness": "Neither the surviving production rate nor the number of operational missiles is known with confidence.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Reported damage and uncertainty about missile production",
+      "correction_of": null,
+      "hash": "ada43e0b12a02d072f261b926008a9df51f20ab11f0b5e90434325504ed1bcd2",
+      "retrieved_at": "2026-12-24T22:11:29.688255+00:00"
+    },
+    {
+      "id": "E015",
+      "claims": [
+        "H2"
+      ],
+      "title": "Hormuz oil flows recovered to 9.1 million barrels per day in Q3",
+      "publisher": "U.S. EIA",
+      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+      "document": "Global Energy Security Data, November 16 release, Table 4, Q2 2025\u2013Q3 2026",
+      "published": "2026-11-16",
+      "observed": "2026-09-30",
+      "collected": "2026-12-24",
+      "type": "Proxy measurement",
+      "direction": "Potential support",
+      "cluster": "hormuz-flows-2026",
+      "reliability": "EIA estimates using Vortexa tracking and route analysis. This revises the overlapping quarters in E001.",
+      "excerpt": "Total oil flows through the Strait of Hormuz | 21.1 | 21.4 | 21.6 | 15.0 | 5.1 | 9.1",
+      "rationale": "EIA revised Q2 from 4.9 to 5.1 million barrels per day. The Q3 rebound still left flows 42% below the preceding four-quarter average of 15.775 million barrels per day.",
+      "confounders": "Rerouting, production cuts, demand changes and incomplete tracking can all affect flow estimates.",
+      "missingness": "Quarterly averages cannot establish 30 consecutive days below the threshold or isolate Iran\u2019s contribution.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Quarterly oil passage in million barrels per day",
+      "correction_of": "E001",
+      "hash": "fc8ef522fa5142456af991e28874a163da27dd71dc843f4132ecd538716f9035",
+      "retrieved_at": "2026-12-24T22:11:29.888030+00:00"
+    },
+    {
+      "id": "E016",
+      "claims": [
+        "H2"
+      ],
+      "title": "Substantial oil volumes still crossed Hormuz in November",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+      "document": "Oil Market Report, December 2026, highlights",
+      "published": "2026-12-11",
+      "observed": "2026-11-30",
+      "collected": "2026-12-24",
+      "type": "Proxy measurement",
+      "direction": "Potential challenge",
+      "cluster": "hormuz-flows-2026",
+      "reliability": "Monthly IEA estimate. Possible overlap with the tracking data in E015.",
+      "excerpt": "Flows through the Strait of Hormuz were broadly steady at 11.8 mb/d",
+      "rationale": "The IEA estimates that 11.8 million barrels per day crossed Hormuz in November, little changed from October. Another 6 million went by other routes. Continued shipments limit the disruption Iran can sustain.",
+      "confounders": "Bypass capacity, transfers between ships and changes in output affect exports.",
+      "missingness": "IEA monthly estimates and EIA quarterly estimates differ in period and may differ in method.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Monthly oil flows through the strait and bypass routes",
+      "correction_of": null,
+      "hash": null,
+      "retrieval_error": "HTTP 403",
+      "retrieval_note": "Content checked through web research on 24 December 2026."
+    },
+    {
+      "id": "E017",
+      "claims": [
+        "H2"
+      ],
+      "title": "Iranian interference persisted alongside US-assisted crossings",
+      "publisher": "Joint Maritime Information Center via UKMTO",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf#page=1",
+      "document": "Advisory update 124, section 2B",
+      "published": "2026-12-20",
+      "observed": "2026-12-20",
+      "collected": "2026-12-24",
+      "type": "Maritime security report",
+      "direction": "Potential support",
+      "cluster": "us-gulf-operations-2026",
+      "reliability": "Joint maritime reporting on incidents. The assisted transit counts draw on the US military, as in E012.",
+      "excerpt": "IRGC attacks, attempted attacks, and/or harassment activity persisted",
+      "rationale": "The center reported continued Iranian Revolutionary Guard activity around merchant ships. It recorded about 33 US-assisted crossings per day on December 17\u201319. Twelve vessels had been hit in the strait since December 1, with no new confirmed attacks in the latest 72 hours.",
+      "confounders": "The US blockade, other threats and voluntary avoidance can also restrict traffic.",
+      "missingness": "The report does not attribute every strike to Iran. Assisted transits cover only part of all traffic.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Interference and countermeasures in the Strait of Hormuz",
+      "correction_of": null,
+      "hash": null,
+      "retrieval_error": "HTTP 403",
+      "retrieval_note": "Content checked through web research on 24 December 2026."
+    },
+    {
+      "id": "E018",
+      "claims": [
+        "H1"
+      ],
+      "title": "The White House also identified narrower military objectives",
+      "publisher": "The White House",
+      "url": "https://www.whitehouse.gov/releases/2026/03/operation-epic-fury-decisive-american-power-to-crush-irans-terror-regime/?cst=",
+      "document": "Operation Epic Fury, collection of statements, March 2 remarks",
+      "published": "2026-03-12",
+      "observed": "2026-03-02",
+      "collected": "2026-12-24",
+      "type": "Official government statement",
+      "direction": "Uncertainty only",
+      "cluster": "us-campaign-aims-2026",
+      "reliability": "First-party account of stated objectives. It does not independently verify results.",
+      "excerpt": "we\u2019re destroying Iran\u2019s missile capabilities",
+      "rationale": "The president identified missile production and naval capabilities as targets. These goals could be partly achieved even if the March 6 demand for surrender went unmet.",
+      "confounders": "Public accounts of war aims can change or emphasize different objectives.",
+      "missingness": "The statement does not rank the goals or specify a single measure of success.",
+      "status": "AI research · 24 Dec 2026",
+      "license": "Short excerpt or data row with attribution and source link.",
+      "effect": "Stated military aims of the campaign",
+      "correction_of": null,
+      "hash": "9dd1bad2ab6f710a887b6ef5483a1110a94c090a6b2711b2d61415967bf04417",
+      "retrieved_at": "2026-12-24T22:11:30.421479+00:00"
     }
   ],
   "series": {
     "name": "Oil through the Strait of Hormuz",
     "unit": "million barrels / day",
-    "source": "E001",
+    "source": "E015",
     "baseline": 20.9,
     "baselineLabel": "Q1 2025 reference",
     "points": [
@@ -529,12 +797,13 @@
         "value": 20.9,
         "crude": 14.8,
         "products": 6.2,
-        "lng": 11.7
+        "lng": 11.7,
+        "source": "E001"
       },
       {
         "date": "2025-06-30",
         "label": "Q2 25",
-        "value": 21,
+        "value": 21.1,
         "crude": 14.9,
         "products": 6.2,
         "lng": 11.0
@@ -542,8 +811,8 @@
       {
         "date": "2025-09-30",
         "label": "Q3 25",
-        "value": 21.3,
-        "crude": 15.0,
+        "value": 21.4,
+        "crude": 15.1,
         "products": 6.3,
         "lng": 10.9
       },
@@ -558,18 +827,26 @@
       {
         "date": "2026-03-31",
         "label": "Q1 26",
-        "value": 14.9,
+        "value": 15.0,
         "crude": 10.9,
-        "products": 4.0,
+        "products": 4.1,
         "lng": 7.4
       },
       {
         "date": "2026-06-30",
         "label": "Q2 26",
-        "value": 4.9,
-        "crude": 3.7,
-        "products": 1.1,
+        "value": 5.1,
+        "crude": 3.8,
+        "products": 1.2,
         "lng": 0.8
+      },
+      {
+        "date": "2026-09-30",
+        "label": "Q3 26",
+        "value": 9.1,
+        "crude": 7.3,
+        "products": 1.8,
+        "lng": 1.4
       }
     ],
     "scope": "Crude oil and condensate plus petroleum products moving through the strait. LNG is reported separately and is not in the total.",
@@ -649,6 +926,44 @@
       "claim": "H3",
       "rationale": "Slight challenge. The one agreement that traded Hormuz passage for US commitments (E010) was declared over within three weeks and expired on 17 August 2026, which matches the falsifier of a concession reversed within 180 days. Renewed EU sanctions (E003) are a further cost. The memorandum ended a wider war, so the attribution to maritime pressure is weak.",
       "approved": true
+    },
+    {
+      "date": "2026-12-24T22:13:03.227923+00:00",
+      "actor": "Codex",
+      "action": "Added E011\u2013E018 for H1 and H2. Updated quarterly oil estimates from E015, keeping Q1 2025 from E001. Preserved the original E001 series and all baseline assessments.",
+      "approved": false
+    },
+    {
+      "date": "2026-12-24T22:13:03.228116+00:00",
+      "actor": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "action": "approve-test",
+      "claim": "H1",
+      "rationale": "The owner accepted the proposed revision under the existing version 1 test. The test wording is unchanged.",
+      "approved": true
+    },
+    {
+      "date": "2026-12-24T22:13:03.228126+00:00",
+      "actor": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "action": "approve-test",
+      "claim": "H2",
+      "rationale": "The owner accepted the proposed revision under the existing version 1 test. The test wording is unchanged.",
+      "approved": true
+    },
+    {
+      "date": "2026-12-24T22:13:03.228132+00:00",
+      "actor": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "action": "assess",
+      "claim": "H1",
+      "rationale": "The US demanded unconditional surrender in March. Iran was still bargaining in September and setting conditions in December. That offers slight support for limits on coercion. Strikes damaged missile plants and may have advanced narrower military aims. Sanctions and the blockade complicate attribution. One ongoing campaign cannot establish how often strikes succeed or settle the 180-day test.",
+      "approved": true
+    },
+    {
+      "date": "2026-12-24T22:13:03.228144+00:00",
+      "actor": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "action": "assess",
+      "claim": "H2",
+      "rationale": "Iranian interference continued despite US assistance to shipping. Separately, EIA estimates put Q3 oil passage 42% below the prior four-quarter average. Together these support a moderate rating. Many assisted crossings succeeded and flows recovered. Rerouting, production changes and tracking gaps also matter. Quarterly data cannot establish the full 30-day test.",
+      "approved": true
     }
   ],
   "gaps": [
@@ -681,6 +996,67 @@
       "name": "Iran economy and oil price",
       "state": "Display only",
       "detail": "Brent price, the open-market rial rate and annual inflation are shown as context, not scored. The rial rate comes from an unofficial market-data site. Annual inflation is published with a delay of months."
+    }
+  ],
+  "series_history": [
+    {
+      "name": "Oil through the Strait of Hormuz",
+      "unit": "million barrels / day",
+      "source": "E001",
+      "baseline": 20.9,
+      "baselineLabel": "Q1 2025 reference",
+      "points": [
+        {
+          "date": "2025-03-31",
+          "label": "Q1 25",
+          "value": 20.9,
+          "crude": 14.8,
+          "products": 6.2,
+          "lng": 11.7
+        },
+        {
+          "date": "2025-06-30",
+          "label": "Q2 25",
+          "value": 21,
+          "crude": 14.9,
+          "products": 6.2,
+          "lng": 11.0
+        },
+        {
+          "date": "2025-09-30",
+          "label": "Q3 25",
+          "value": 21.3,
+          "crude": 15.0,
+          "products": 6.3,
+          "lng": 10.9
+        },
+        {
+          "date": "2025-12-31",
+          "label": "Q4 25",
+          "value": 21.6,
+          "crude": 15.9,
+          "products": 5.7,
+          "lng": 10.5
+        },
+        {
+          "date": "2026-03-31",
+          "label": "Q1 26",
+          "value": 14.9,
+          "crude": 10.9,
+          "products": 4.0,
+          "lng": 7.4
+        },
+        {
+          "date": "2026-06-30",
+          "label": "Q2 26",
+          "value": 4.9,
+          "crude": 3.7,
+          "products": 1.1,
+          "lng": 0.8
+        }
+      ],
+      "scope": "Crude oil and condensate plus petroleum products moving through the strait. LNG is reported separately and is not in the total.",
+      "note": "Source table: EIA analysis based on Vortexa tanker-tracking data. EIA states that AIS data for Hormuz have been especially unreliable since the end of February 2026 and that 2026 figures are revised frequently."
     }
   ]
 }

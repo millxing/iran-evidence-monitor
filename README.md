@@ -18,7 +18,7 @@ Scale: 0 inconclusive; magnitude 1 slight, 2 limited, 3 moderate, 4 strong, 5 ve
 
 ## Oil price and Iran's economy
 
-`scripts/markets.py` fetches three display-only series into `site/data/markets.json`: the daily Brent spot price (U.S. EIA), the daily open-market US dollar rate in Iranian rials (tgju.org; unofficial market data, not the official rate), and annual consumer-price inflation for Iran (World Bank, `FP.CPI.TOTL.ZG`). The scheduled workflow runs it daily. Each series is fetched separately; on failure the last good rows are kept and the error is recorded. These series are context for H2, H3 and H6. They are not evidence records and never change a level. The EIA Hormuz table (E001) is shown with its crude, products and LNG breakdown.
+`scripts/markets.py` fetches three display-only series into `site/data/markets.json`: the daily Brent spot price (U.S. EIA), the daily open-market US dollar rate in Iranian rials (tgju.org; unofficial market data, not the official rate), and annual consumer-price inflation for Iran (World Bank, `FP.CPI.TOTL.ZG`). The scheduled workflow runs it daily. Each series is fetched separately; on failure the last good rows are kept and the error is recorded. These series are context for H2, H3 and H6. They are not evidence records and never change a level. The Hormuz chart uses E001 for Q1 2025 and E015 for Q2 2025 through Q3 2026. The original E001 table remains in `series_history` for the baseline.
 
 ## Updating
 
@@ -37,4 +37,4 @@ The original PDF is not published. Restricted full-text documents and commercial
 
 ## Known limitations
 
-Ten curated source records (E001–E010), not comprehensive November 12 intelligence. Insurance, military outcomes and treaties are not connected; AIS, oil price and economic series are display-only. No daily time series, calibrated probabilities, event-study estimator, reference-class backtest or causal identification is claimed. The scenario panel checks source exclusion and observation age, not posterior sensitivity. No current nuclear status is inferred from historical access gaps. All initial definitions and ratings need human review.
+The ledger is selective. The November 12 baseline used only E001–E005. Insurance, military outcomes and treaties are not connected; AIS, oil price and economic series are display-only. No daily time series, calibrated probabilities, event-study estimator, reference-class backtest or causal identification is claimed. The scenario panel checks source exclusion and observation age, not posterior sensitivity. No current nuclear status is inferred from historical access gaps. The owner signed off on the tests and revised levels for H1, H2, H3 and H5. H4 and H6 remain drafts. No level has expert review.

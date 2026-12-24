@@ -322,7 +322,7 @@ function transitChart() {
   host.dataset.drawn = '1';
   const draw = firstDraw ? ' pathLength="1"' : '';
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" tabindex="0" role="group" aria-roledescription="chart" aria-describedby="transitHint"
-      aria-label="Ships per day through the Strait of Hormuz, ${fmtDate(ps[0].date)} to ${fmtDate(last.date)}. Latest 7-day average ${last.avg?.toFixed(1)} ships${ref ? `; 2025 average ${ref.toFixed(1)}` : ''}. Use left and right arrow keys to read daily values.">
+      aria-label="Ships detected per day through the Strait of Hormuz, ${fmtDate(ps[0].date)} to ${fmtDate(last.date)}. Latest 7-day average ${last.avg?.toFixed(1)} ships${ref ? `; 2025 average ${ref.toFixed(1)}` : ''}. Use left and right arrow keys to read daily values.">
     ${grid.join('')}
     ${ticks.map(([t, lab]) => `<text class="axis-text" x="${x(t)}" y="${H - 8}" text-anchor="middle">${lab}</text>`).join('')}
     ${ref ? `<line class="ref" x1="${L}" x2="${x(endT)}" y1="${y(ref)}" y2="${y(ref)}"/>` : ''}
@@ -385,6 +385,7 @@ function chart() {
   const W = chartWidth(host, 760), H = small ? 230 : 220, L = 40, R = small ? 16 : 150, T0 = 26, B = 30;
   const max = 25;
   const x = (i) => L + 24 + i * (W - L - R - 48) / Math.max(1, ps.length - 1);
+  const compact = ps.length > 1 && x(1) - x(0) < 46;
   const y = (v) => T0 + (H - T0 - B) * (1 - v / max);
   const grid = [0, 10, 20].map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-text" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
   const ref = D.series.baseline;
@@ -398,7 +399,7 @@ function chart() {
       const below = i > 0 && ps[i - 1].value - p.value > 3;
       return `<circle class="pt" cx="${x(i)}" cy="${y(p.value)}" r="${small ? 4 : 5}"/>` +
         `<text class="val" x="${x(i) + (below ? -12 : 0)}" y="${below ? y(p.value) + 16 : y(p.value) - 12}" text-anchor="${below ? 'end' : 'middle'}">${p.value.toFixed(1)}</text>` +
-        `<text class="axis-text" x="${x(i)}" y="${H - 8}" text-anchor="middle">${p.label}</text>`;
+        `<text class="axis-text" x="${x(i)}" y="${H - 8 - (compact && i % 2 ? 15 : 0)}" text-anchor="middle">${p.label}</text>`;
     }).join('')}
   </svg>`;
   const n1 = (v) => (v == null ? '—' : v.toFixed(1));
@@ -618,7 +619,7 @@ function ledger() {
   $('#export').textContent = list.length === total ? 'Download CSV' : `Download CSV (${list.length})`;
   $('#evidenceList').innerHTML = list.map((e) => `<article class="ev" id="ev-${e.id}" tabindex="-1">
       <div>
-        <div class="ev-top"><span class="meta">${e.id}</span>${/pending/i.test(e.status) ? '' : statusTag(e.status)}${e.retrieval_error ? ' <span class="tag tag-warn" title="Checked by hand; no automatic copy or file hash">Not machine-verified</span>' : ''}</div>
+        <div class="ev-top"><span class="meta">${e.id}</span>${/pending/i.test(e.status) ? '' : statusTag(e.status)}${e.retrieval_error ? ' <span class="tag tag-warn" title="Checked via web research. No file hash available.">Not machine-verified</span>' : ''}</div>
         <h3 class="ev-title"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}${ext}</a></h3>
         <p>${esc(e.rationale)}</p>
         <p class="source">${esc(e.publisher)} · ${esc(e.document)} · published ${fmtDate(e.published)}</p>
@@ -705,7 +706,7 @@ function historyTable() {
   const rows = [...D.assessments].reverse().map((a) => `<tr>
       <td class="h-date">${fmtDate(a.date)}</td>
       <td class="lead">${a.claim} · ${sign(a.level)}</td>
-      <td class="h-type">${a.baseline ? 'Baseline' : 'Revision'}${a.approved ? ' <span class="tag tag-ok">Approved</span>' : ''}</td>
+      <td class="h-type">${a.baseline ? 'Baseline' : 'Revision'}${a.approved ? ` <span class="tag tag-ok">${ownerOnly(a.reviewer) ? 'Owner sign-off' : 'Approved'}</span>` : ''}</td>
       <td><details><summary>Rationale</summary>${esc(rationale(a))}<div class="caption">Evidence: ${evLinks(a.evidence)}${isAiDraft(a) ? '' : ` · ${esc(a.reviewer)}`}</div></details></td>
     </tr>`).join('');
   $('#historyRows').innerHTML = `<table class="stack hist"><thead><tr><th scope="col">Date</th><th scope="col">Claim · level</th><th scope="col">Type</th><th scope="col">Rationale</th></tr></thead><tbody>${rows}</tbody></table>`;
