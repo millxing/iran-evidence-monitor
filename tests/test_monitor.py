@@ -35,6 +35,23 @@ class MonitorTests(unittest.TestCase):
   self.assertEqual([p['value'] for p in series['E001']['points']],[20.9,21,21.3,21.6,14.9,4.9])
   self.assertEqual(series['E015']['points'][0]['source'],'E001')
   self.assertEqual([p['value'] for p in series['E015']['points']],[20.9,21.1,21.4,21.6,15,5.1,9.1])
+ def test_h2_preserves_old_assessments_and_fixed_reference(self):
+  h2=next(c for c in self.d['claims'] if c['id']=='H2')
+  old=next(c for c in self.d['claim_history'] if c['id']=='H2' and c['version']==1)
+  self.assertEqual(h2['statement'],old['statement'])
+  self.assertEqual((h2['version'],h2['status']),(2,'approved'))
+  self.assertTrue(all(a['version']==1 for a in self.d['assessments'] if a['claim']=='H2' and a['date']<='2026-12-24'))
+  rule=h2['benchmarks']
+  self.assertEqual((rule['fixed_year'],rule['rolling_quarters'],rule['decline_percent']),(2025,4,10))
+  self.assertEqual(rule['fixed_mean'],sum([20.9,21.1,21.4,21.6])/4)
+  self.assertEqual(self.d['series']['baseline'],rule['fixed_mean'])
+ def test_monthly_oil_comparisons_match_evidence(self):
+  evidence={e['id']:e for e in self.d['evidence']}
+  for row in self.d['series']['monthly_comparisons']:
+   e=evidence[row['source']]
+   self.assertIn('H2',e['claims'])
+   self.assertEqual(row['date'],e['observed'])
+   self.assertIn(str(row['value']),e['excerpt'])
  def test_december_revisions(self):
   evidence={e['id']:e for e in self.d['evidence']}
   self.assertEqual(evidence['E015']['correction_of'],'E001')

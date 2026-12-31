@@ -207,6 +207,11 @@ function detail(id, { push = true } = {}) {
     <h3>Test</h3>
     ${kv({
       ...(c.plain ? { 'Formal statement': c.statement } : {}),
+      ...(c.benchmarks ? {
+        'Fixed reference': `${c.benchmarks.fixed_mean} million barrels per day, the average of the four ${c.benchmarks.fixed_year} quarters.`,
+        'Rolling reference': 'Average of the four full quarters before the observation quarter. A prolonged disruption can lower this average.',
+      } : {}),
+      ...(a.version < c.version ? { 'Current score': `Set under test v${a.version} on ${fmtDate(a.date)}. The revised test has not changed the score.` } : {}),
       Scope: c.geography,
       Period: `${fmtDate(c.baseline)} to ${fmtDate(c.horizon)}`,
       'Minimum effect': c.effect,
@@ -405,6 +410,51 @@ function transitChart() {
 
 /* ---------- Oil flow (EIA, quarterly) ---------- */
 
+function oilComparisons(series, benchmarks) {
+  const { fixed_year, fixed_mean, rolling_quarters, decline_percent } = benchmarks;
+  const quarter = (date) => Number(date.slice(0, 4)) * 4 + Math.floor((Number(date.slice(5, 7)) - 1) / 3);
+  // A monthly reading must never enter the EIA average, even when it ends a quarter.
+  const values = new Map(series.points.map((p) => [quarter(p.date), p.value]));
+  return [...series.points, ...(series.monthly_comparisons || [])]
+    .filter((p) => Number(p.date.slice(0, 4)) > fixed_year)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((p) => {
+      const q = quarter(p.date);
+      const prior = Array.from({ length: rolling_quarters }, (_, i) => values.get(q - i - 1));
+      const rolling = prior.every(Number.isFinite) ? prior.reduce((sum, v) => sum + v, 0) / rolling_quarters : null;
+      const compare = (mean) => mean > 0 ? {
+        mean, cutoff: mean * (100 - decline_percent) / 100, change: (p.value / mean - 1) * 100,
+      } : null;
+      return { ...p, fixed: compare(fixed_mean), rolling: compare(rolling) };
+    });
+}
+
+function renderOilBenchmarks(benchmarks, win) {
+  const panel = $('#oilBenchmarks');
+  if (!panel || !benchmarks) return;
+  const rows = oilComparisons(D.series, benchmarks).filter((p) => win === 'all' || p.date.startsWith(win));
+  panel.hidden = !rows.length;
+  if (!rows.length) return;
+  const rate = (v) => v.toLocaleString('en-US', { maximumFractionDigits: 3 });
+  const delta = (ref) => ref ? `${sign(Math.round(ref.change))}%` : '—';
+  const { mean, cutoff } = rows[0].fixed;
+  panel.innerHTML = `<h3>H2 · Oil flow against two benchmarks</h3>
+    <p class="sub">The fixed 2025 average is <strong>${rate(mean)}</strong> million barrels per day. A ${benchmarks.decline_percent}% drop puts the cutoff at ${rate(cutoff)}. As low wartime quarters replace higher prewar ones, the rolling average falls.</p>
+    <table class="stack"><thead><tr><th scope="col">Period</th><th class="num" scope="col">Oil flow</th><th class="num" scope="col">vs. 2025</th><th class="num" scope="col">Rolling average</th><th class="num" scope="col">Rolling cutoff</th><th class="num" scope="col">vs. rolling</th></tr></thead>
+    <tbody>${rows.map((p) => {
+      const id = esc(p.source || D.series.source);
+      const period = p.label ? `Q${Math.ceil(Number(p.date.slice(5, 7)) / 3)} ${p.date.slice(0, 4)}` : fmtDate(p.date).split(' ').slice(1).join(' ');
+      return `<tr><td class="lead">${esc(period)} · <a href="#ev-${id}" data-ev="${id}">${p.label ? 'EIA' : 'IEA'}</a></td>
+        <td class="num" data-label="Oil flow">${p.value.toFixed(1)}</td>
+        <td class="num" data-label="vs. 2025">${delta(p.fixed)}</td>
+        <td class="num" data-label="Rolling average">${p.rolling ? rate(p.rolling.mean) : '—'}</td>
+        <td class="num" data-label="Rolling cutoff">${p.rolling ? rate(p.rolling.cutoff) : '—'}</td>
+        <td class="num" data-label="vs. rolling">${delta(p.rolling)}</td></tr>`;
+    }).join('')}</tbody></table>
+    <p class="caption">The rolling average uses the four quarters before each observation quarter. The IEA monthly estimate may differ in method from EIA quarterly figures. Check each cutoff separately. These averages cannot show whether flows stayed at or below a cutoff for 30 consecutive days or whether Iran was responsible.</p>`;
+  tableRoles(panel);
+}
+
 function chart() {
   const host = $('#chart');
   const win = $('#window').value;
@@ -416,11 +466,14 @@ function chart() {
   const compact = ps.length > 1 && x(1) - x(0) < 46;
   const y = (v) => T0 + (H - T0 - B) * (1 - v / max);
   const grid = [0, 10, 20].map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-text" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
-  const ref = D.series.baseline;
-  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oil through the Strait of Hormuz, million barrels per day, by quarter: ${ps.map((p) => `${p.label} ${p.value}`).join(', ')}. Q1 2025 level ${ref}.">
+  const benchmarks = D.claims.find((c) => c.id === 'H2').benchmarks;
+  const ref = benchmarks?.fixed_mean ?? D.series.baseline;
+  const refLabel = benchmarks ? `2025 avg. ${ref}` : `Q1 2025 ${ref}`;
+  renderOilBenchmarks(benchmarks, win);
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oil through the Strait of Hormuz, million barrels per day, by quarter: ${ps.map((p) => `${p.label} ${p.value}`).join(', ')}. ${refLabel}.">
     ${grid}
     <line class="ref" x1="${L}" x2="${W - R}" y1="${y(ref)}" y2="${y(ref)}"/>
-    ${small ? `<text class="lab lab-ref" x="${W - R}" y="${y(ref) + 18}" text-anchor="end">Q1 2025: ${ref}</text>` : `<text class="lab lab-ref" x="${W - R + 8}" y="${y(ref) + 4}">Q1 2025: ${ref}</text>`}
+    <text class="lab lab-ref" x="${W - R + (small ? 0 : 8)}" y="${small ? 14 : y(ref) + 4}" text-anchor="${small ? 'end' : 'start'}">${refLabel}</text>
     <polyline class="line" points="${ps.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')}"/>
     ${ps.map((p, i) => {
       // When the line descends into a point, put its label to the left, below the incoming segment.

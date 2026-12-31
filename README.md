@@ -12,6 +12,15 @@ No build or installation required. Serve `site/` with any static host. Tests: `p
 
 Scale: 0 inconclusive; magnitude 1 slight, 2 limited, 3 moderate, 4 strong, 5 very strong. Positive supports; negative challenges. Assign levels through documented review, never summing news counts or related observations. Magnitude 3 requires direct relevant evidence plus an independent corroborating cluster and serious examination of alternatives; 4 requires repeated corroboration and passing the operational test; 5 requires sustained results across the registered horizon, robust to source exclusion. These are judgment rules, not measured likelihood ratios. Deltas are ordinal steps, not percentage points.
 
+## H2 oil flow benchmarks
+
+H2 version 2 took effect on December 31, 2026. The December 24 assessment remains under version 1, saved in `claim_history`. The November 12 score baseline is unchanged.
+
+- Keep the fixed reference at **21.25 million barrels per day**, the equal-weight mean of the last four complete quarters before the February 2026 campaign. E001 supplies Q1 2025 (20.9) and E015 supplies Q2–Q4 (21.1, 21.4, 21.6). The 10% cutoff is 19.125. Do not move the fixed reference when new quarters arrive.
+- For the rolling reference, average the four EIA quarters immediately preceding the observation quarter. The series must be complete. Use the full history even when the chart is filtered. Exclude monthly comparisons from rolling averages. Q4 2026 uses 21.6, 15.0, 5.1 and 9.1, giving a mean of 12.7 and cutoff of 11.43.
+- Use unrounded values to compare each threshold separately. Report the percent change from each mean and explain disagreement. The fixed measure captures cumulative loss, while the rolling measure captures disruption relative to recent conditions. Neither supersedes the other. Check for 30 consecutive days at least 10% below the reference, alongside corroborated interference. Monthly and quarterly averages alone cannot establish that result or its cause. No automatic score changes.
+- Use total oil through Hormuz. Keep LNG, regional totals, bypasses, non-Iranian cargo subsets, ship counts and mismatched observation windows distinct. Name any differences in provider or method. The monthly example in `series.monthly_comparisons` is sourced from E016. Updating chart inputs remains subject to ledger approval.
+
 ## Ship transits
 
 `scripts/transits.py` fetches daily Strait of Hormuz transit counts from IMF PortWatch (AIS-based estimates) into `site/data/transits.json`. The scheduled workflow runs it daily. On failure it keeps the last good data and records the error. The counts are display-only context for H2; they never change a level.
@@ -41,6 +50,8 @@ Brent tries EIA first, then the same EIA series via [FRED DCOILBRENTEU](https://
 
 The weekly AI review in T3 Code runs on Thursdays at 10 a.m. Eastern. It checks actual reports and notices, including IAEA news and Board reports, Iran’s replies, UKMTO/JMIC notices and EIA/IEA flow estimates. It posts findings and proposals in the project thread. The public executive assessment is labeled as AI judgment. Changes to the evidence ledger and claim scores still require separate approval.
 
+Before publication, Codex drafts the briefing and a fresh Claude Opus 5.6 reviewer independently checks the draft against the sources. For each of the six claims both agents identify the strongest counterevidence, assess its weight and state what would raise and lower the level. Both recalculate H2 against both benchmarks. Record each agent’s conclusions, corrections and disagreements in the local review. Include a concise version in the thread. Recheck material corrections before release. If the reviewer is unavailable or material facts remain unverified or disputed, hold publication and report the problem. Analytical differences should be disclosed.
+
 After each completed review, publish the two files below together. Keep the detailed dated report and proposals in the local `reviews/` folder.
 
 **Research coverage** (`site/data/coverage.json`)
@@ -51,7 +62,7 @@ After each completed review, publish the two files below together. Keep the deta
 
 **Executive assessment** (`site/data/summaries.json`)
 
-- Append one entry per completed review, even when scores stay the same. Set `date` to the coverage completion date. Keep the oldest entry first and preserve every published entry and its sources. Skip a duplicate date.
+- Append one entry per completed review, even when scores stay the same. Set `date` to the coverage completion date. Keep the oldest entry first and preserve every published entry and its sources. Skip a duplicate date. An explicit owner-approved correction replaces that date’s text and links in place.
 - Write 100–150 words across a one-sentence `lead` and a list of short `paragraphs`. Explain the overall judgment, what changed or held up, the strongest contrary evidence and what remains uncertain. Distinguish estimates and interpretations from facts. Never add up the six levels.
 - Link the material findings in `sources`. Each item needs a descriptive `label` and either an existing `evidence` ID or a direct HTTPS `url` to a publication reviewed that week.
 

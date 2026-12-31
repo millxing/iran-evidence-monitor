@@ -19,19 +19,22 @@
   },
   {
     "date": "2026-12-31",
-    "lead": "Iran still appears weaker overall than before the war, though new reporting suggests its military retained more weapons than US officials publicly acknowledged.",
+    "lead": "Iran appears weaker overall than before the war, even as its military rebuilds and shipping remains dangerous.",
     "paragraphs": [
-      "According to the Washington Post, US intelligence estimated in May that Iran still had over 70% of its prewar stock of missiles and mobile launchers. Officials described underground rebuilding but said production remained below prewar levels. Current stocks are uncertain.",
-      "The Joint Maritime Information Center counted 22 vessels struck in the Strait of Hormuz in its December tally and 157 US-assisted crossings over December 27–30. The attacks have made passage dangerous, but shipping continues.",
-      "Tehran still seeks sanctions relief. I found no lasting concession tied to shipping pressure. Iran reported higher export values to Turkey and Oman, but the extent of any wider trade recovery remains unclear."
+      "Reports in May estimated Iran retained roughly 70% of its prewar missiles and mobile launchers. A November US estimate put remaining missiles at 1,500 to 2,500, with low confidence. December reporting describes underground rebuilding and reduced output.",
+      "The Joint Maritime Information Center counted 22 vessels struck in Hormuz in December. Kpler estimated that non-Iranian oil flows through Hormuz were near 75% of prewar levels in late December. Including bypass routes, Kpler placed December Middle Eastern oil exports above January’s prewar level. Vortexa estimated about 90% of prewar volumes. The IEA put November Gulf exports 28% below prewar levels.",
+      "Iran reported higher export values to Turkey and Oman. The IMF assessed that Iranian crude exports by sea had effectively stopped. I found no lasting political concession tied to pressure on shipping."
     ],
     "sources": [
-      { "label": "US intelligence estimates", "url": "https://www.washingtonpost.com/national-security/interactive/2026/12/30/inside-trumps-deceptive-war-iran/" },
+      { "label": "May reporting", "url": "https://www.inquirer.com/politics/nation/iran-missiles-us-intelligence-20260512.html" },
+      { "label": "November estimate", "url": "https://www.iranintl.com/en/202611152550" },
+      { "label": "Military rebuilding", "url": "https://www.washingtonpost.com/national-security/interactive/2026/12/30/inside-trumps-deceptive-war-iran/" },
       { "label": "Hormuz incidents and crossings", "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc#page=3" },
-      { "label": "Terms for talks", "url": "https://mobil.aa.com.tr/en/middle-east/iran-says-direct-talks-with-us-meaningless-without-addressing-sanctions/4173462" },
-      { "label": "US sanctions", "url": "https://home.treasury.gov/news/press-releases/sb0723" },
+      { "label": "Oil flows and bypass routes", "url": "https://www.ttnews.com/articles/gulf-oil-transfers-shifts" },
+      { "label": "November Gulf exports", "evidence": "E016" },
+      { "label": "Iranian crude exports", "url": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade" },
       { "label": "Export values", "url": "https://iranmadex.com/en/articles/irans-exports-to-turkiye-and-oman-rise-22-and-24-respectively" },
-      { "label": "Earlier economic losses", "url": "https://mobil.aa.com.tr/en/economy/iran-s-economy-contracts-108-in-1st-half-of-iranian-calendar-year-amid-war-us-sanctions/4163028" }
+      { "label": "Terms for talks", "url": "https://mobil.aa.com.tr/en/middle-east/iran-says-direct-talks-with-us-meaningless-without-addressing-sanctions/4173462" }
     ]
   }
 ]

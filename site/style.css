@@ -234,6 +234,9 @@ details[open] > summary { margin-bottom: 8px; }
 .subsection + .subsection { margin-top: 48px; }
 .subsection h3 { margin: 0; }
 .subsection .caption { max-width: 760px; }
+#oilBenchmarks th { white-space: normal; }
+#oilBenchmarks .lead { white-space: nowrap; }
+#oilBenchmarks .caption { margin-top: 10px; }
 .chart-hint { margin-top: 0; }
 #transitRaw table, #raw table, #scenarioResult table { max-width: 560px; }
 
@@ -414,6 +417,9 @@ dialog::after { content: ""; position: sticky; bottom: 0; display: block; height
   .stack td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: var(--fs-xs); }
   .stack td.lead { font-weight: 600; }
   .stack td.lead::before { content: none; }
+  #oilBenchmarks tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; }
+  #oilBenchmarks td { align-self: end; }
+  #oilBenchmarks td.lead { align-self: center; white-space: normal; }
 
   .ev { grid-template-columns: 1fr; }
   .ev-aside { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 14px; }

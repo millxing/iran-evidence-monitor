@@ -25,18 +25,24 @@
       "title": "Maritime denial",
       "statement": "Iran retains consequential maritime-denial capacity.",
       "geography": "Strait of Hormuz; commercial oil passage",
-      "effect": "At least 10% lower volume than the prior four-quarter mean for 30 days, with corroborated Iranian interference",
+      "effect": "For each benchmark separately, check whether oil flows stayed at least 10% below it for 30 consecutive days, with independent evidence of Iranian interference. Report any disagreement between the two comparisons.",
       "falsifier": "90 days of normal passage under a documented credible threat and active countermeasures.",
       "support": "Verified persistent disruption despite countermeasures",
       "alternative": "Demand, voluntary rerouting, production cuts and tracking coverage can change flows.",
-      "version": 1,
+      "version": 2,
       "baseline": "2026-11-12",
       "horizon": "2027-11-13",
       "status": "approved",
       "owner": "millxing",
       "attribution": "Report-derived hypothesis; not a verified direct quotation from Pape.",
       "approved_by": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
-      "approved_at": "2026-12-24T22:13:03.228126+00:00"
+      "approved_at": "2026-12-31T15:30:44.011529+00:00",
+      "benchmarks": {
+        "fixed_year": 2025,
+        "fixed_mean": 21.25,
+        "rolling_quarters": 4,
+        "decline_percent": 10
+      }
     },
     {
       "id": "H3",
@@ -788,8 +794,8 @@
     "name": "Oil through the Strait of Hormuz",
     "unit": "million barrels / day",
     "source": "E015",
-    "baseline": 20.9,
-    "baselineLabel": "Q1 2025 reference",
+    "baseline": 21.25,
+    "baselineLabel": "Fixed 2025 quarterly mean",
     "points": [
       {
         "date": "2025-03-31",
@@ -850,7 +856,14 @@
       }
     ],
     "scope": "Crude oil and condensate plus petroleum products moving through the strait. LNG is reported separately and is not in the total.",
-    "note": "Source table: EIA analysis based on Vortexa tanker-tracking data. EIA states that AIS data for Hormuz have been especially unreliable since the end of February 2026 and that 2026 figures are revised frequently."
+    "note": "Source table: EIA analysis based on Vortexa tanker-tracking data. EIA states that AIS data for Hormuz have been especially unreliable since the end of February 2026 and that 2026 figures are revised frequently.",
+    "monthly_comparisons": [
+      {
+        "date": "2026-11-30",
+        "source": "E016",
+        "value": 11.8
+      }
+    ]
   },
   "audit": [
     {
@@ -964,6 +977,15 @@
       "claim": "H2",
       "rationale": "Iranian interference continued despite US assistance to shipping. Separately, EIA estimates put Q3 oil passage 42% below the prior four-quarter average. Together these support a moderate rating. Many assisted crossings succeeded and flows recovered. Rerouting, production changes and tracking gaps also matter. Quarterly data cannot establish the full 30-day test.",
       "approved": true
+    },
+    {
+      "date": "2026-12-31T15:30:44.011529+00:00",
+      "actor": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "action": "approve-test",
+      "claim": "H2",
+      "rationale": "Add a fixed prewar reference alongside the rolling benchmark. The four 2025 EIA quarters in E001 and E015 average 21.25 million barrels per day. Retain the duration and interference requirements. This change does not rescore any earlier assessment.",
+      "approved": true,
+      "version": 2
     }
   ],
   "gaps": [
@@ -1057,6 +1079,26 @@
       ],
       "scope": "Crude oil and condensate plus petroleum products moving through the strait. LNG is reported separately and is not in the total.",
       "note": "Source table: EIA analysis based on Vortexa tanker-tracking data. EIA states that AIS data for Hormuz have been especially unreliable since the end of February 2026 and that 2026 figures are revised frequently."
+    }
+  ],
+  "claim_history": [
+    {
+      "id": "H2",
+      "title": "Maritime denial",
+      "statement": "Iran retains consequential maritime-denial capacity.",
+      "geography": "Strait of Hormuz; commercial oil passage",
+      "effect": "At least 10% lower volume than the prior four-quarter mean for 30 days, with corroborated Iranian interference",
+      "falsifier": "90 days of normal passage under a documented credible threat and active countermeasures.",
+      "support": "Verified persistent disruption despite countermeasures",
+      "alternative": "Demand, voluntary rerouting, production cuts and tracking coverage can change flows.",
+      "version": 1,
+      "baseline": "2026-11-12",
+      "horizon": "2027-11-13",
+      "status": "approved",
+      "owner": "millxing",
+      "attribution": "Report-derived hypothesis; not a verified direct quotation from Pape.",
+      "approved_by": "Owner sign-off of AI proposal (Codex), not expert-reviewed",
+      "approved_at": "2026-12-24T22:13:03.228126+00:00"
     }
   ]
 }
