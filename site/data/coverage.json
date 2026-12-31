@@ -1,28 +1,97 @@
 {
-  "completed": "2026-12-24",
-  "next_review": "2026-12-31",
-  "evidence_added": [
-    "E011",
-    "E012",
-    "E013",
-    "E014",
-    "E015",
-    "E016",
-    "E017",
-    "E018"
-  ],
+  "completed": "2026-12-31",
+  "next_review": "2027-01-07",
+  "evidence_added": [],
   "publications": [
     {
-      "source": "UKMTO",
-      "published": "2026-12-24",
-      "title": "Warning 268 · Tanker struck off Oman",
-      "url": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_268-26.pdf#page=1"
+      "source": "Joint Maritime Information Center",
+      "published": "2026-12-31",
+      "title": "Advisory 127 · Hormuz strikes, vessel identifications and assisted crossings",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc#page=3"
+    },
+    {
+      "source": "Iranian foreign minister",
+      "published": "2026-12-31",
+      "title": "Araghchi’s assessment of US pressure, via Tasnim",
+      "url": "https://www.tasnimnews.ir/en/news/2026/12/31/3785519/minab-symbolizes-iran-s-resilience-victory-over-us-araqchi"
     },
     {
       "source": "UKMTO",
-      "published": "2026-12-24",
-      "title": "Warning 267 · Correction identifying a tug as the vessel hit",
-      "url": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26-update_001.pdf?rev=6c3b07f47f6a4a8fac7c40c42db711a5#page=1"
+      "published": "2026-12-30",
+      "title": "Warning 281 · Vehicle carrier hit off Fujairah, outside the strait",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_281_26-1.pdf?rev=17d3716e12e945ab91d51e48628c9abf#page=1"
+    },
+    {
+      "source": "Washington Post",
+      "published": "2026-12-30",
+      "title": "US intelligence assessments of surviving weapons and military production",
+      "url": "https://www.washingtonpost.com/national-security/interactive/2026/12/30/inside-trumps-deceptive-war-iran/"
+    },
+    {
+      "source": "Kpler",
+      "published": "2026-12-30",
+      "title": "Seven-day estimate of non-Iranian oil leaving Hormuz, via Bloomberg in Transport Topics",
+      "url": "https://www.ttnews.com/articles/gulf-oil-transfers-shifts"
+    },
+    {
+      "source": "US Treasury",
+      "published": "2026-12-30",
+      "title": "Year-end account of sanctions and restrictions on Iran",
+      "url": "https://home.treasury.gov/news/press-releases/sb0723"
+    },
+    {
+      "source": "UAE Foreign Ministry",
+      "published": "2026-12-30",
+      "title": "Call between the Emirati and Iranian foreign ministers",
+      "url": "https://www.mofa.gov.ae/en/MediaHub/News/2026/12/30/UAE-Iran"
+    },
+    {
+      "source": "Iran International",
+      "published": "2026-12-30",
+      "title": "Rail imports and the status of the planned rail link with Russia",
+      "url": "https://www.iranintl.com/en/202612304853"
+    },
+    {
+      "source": "UKMTO",
+      "published": "2026-12-29",
+      "title": "Warning 279 · Inbound tanker hit in the strait",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/20261229-ukmto_warning_279_26.pdf?rev=0a2db7c551c94303a03f6ac5969332c6#page=1"
+    },
+    {
+      "source": "International Maritime Organization",
+      "published": "2026-12-29",
+      "title": "Confirmed incidents · Ocean Freedom and Al Tarf casualties",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx"
+    },
+    {
+      "source": "UKMTO",
+      "published": "2026-12-28",
+      "title": "Warning 275 · Initial account revised in JMIC 127",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/20261228-ukmto_warning_275-26.pdf?rev=115937ea319b4a4b8849b3c7bb09a8c8#page=1"
+    },
+    {
+      "source": "Nakilat",
+      "published": "2026-12-28",
+      "title": "Operator confirms damage to LNG carrier Bu Samra in Hormuz",
+      "url": "https://nakilat.com/bu-samra-vessel-incident-in-the-strait-of-hormuz/"
+    },
+    {
+      "source": "Iranian Foreign Ministry",
+      "published": "2026-12-28",
+      "title": "Conditions for US talks, via IRNA and Anadolu",
+      "url": "https://mobil.aa.com.tr/en/middle-east/iran-says-direct-talks-with-us-meaningless-without-addressing-sanctions/4173462"
+    },
+    {
+      "source": "Iran Trade Promotion Organization",
+      "published": "2026-12-28",
+      "title": "Eight-month export values to Turkey and Oman, via Iranmadex",
+      "url": "https://iranmadex.com/en/articles/irans-exports-to-turkiye-and-oman-rise-22-and-24-respectively"
+    },
+    {
+      "source": "Iranian atomic energy chief",
+      "published": "2026-12-27",
+      "title": "Eslami on inspection conditions at damaged sites, via Tasnim",
+      "url": "https://tasnimnews.ir/en/news/2026/12/27/3782191/eslami-iaea-lacks-protocol-for-inspecting-damaged-nuclear-sites"
     },
     {
       "source": "Washington Institute",
@@ -37,10 +106,16 @@
       "url": "https://mobil.aa.com.tr/en/middle-east/un-reports-clear-progress-in-talks-with-iran-on-strait-of-hormuz-mechanism/4167750"
     },
     {
-      "source": "Joint Maritime Information Center",
+      "source": "Iran Trade Promotion Organization",
       "published": "2026-12-20",
-      "title": "Advisory 124 · Hormuz incidents and assisted crossings",
-      "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf#page=1"
+      "title": "Eight-month rail import tonnage, via Press TV",
+      "url": "https://www.presstv.co.uk/Detail/2026/12/20/783627/irans-rail-exports-rise-50-as-imports-by-rail-jump-332"
+    },
+    {
+      "source": "US Treasury · OFAC",
+      "published": "2026-12-18",
+      "title": "Iran petroleum sanctions and a limited wind-down license",
+      "url": "https://ofac.treasury.gov/recent-actions/20261218/"
     },
     {
       "source": "Reuters",
@@ -53,12 +128,6 @@
       "published": "2026-12-17",
       "title": "First-half GDP and trade figures, via Anadolu",
       "url": "https://mobil.aa.com.tr/en/economy/iran-s-economy-contracts-108-in-1st-half-of-iranian-calendar-year-amid-war-us-sanctions/4163028"
-    },
-    {
-      "source": "Iranian foreign minister",
-      "published": "2026-12-17",
-      "title": "Conditions for talks with the US, via Reuters",
-      "url": "https://www.investing.com/news/world-news/iran-says-no-serious-negotiation-process-with-us-underway-5093420"
     },
     {
       "source": "Gulf Cooperation Council",
@@ -79,10 +148,22 @@
       "url": "https://oig.usaid.gov/sites/default/files/2026-12/OEF_Q4_Sep2026_Final_508.pdf#page=9"
     },
     {
+      "source": "Saudi Arabia and Qatar",
+      "published": "2026-12-01",
+      "title": "Defense cooperation agreement, via Arab News, updated December 2",
+      "url": "https://www.arabnews.com/saudi-arabia/saudi-arabia-and-qatar-sign-defense-cooperation-agreement-3014824"
+    },
+    {
       "source": "IAEA",
       "published": "2026-11-19",
       "title": "Safeguards report GOV/2026/63 · November 13 report released November 19, via Iran Watch",
       "url": "https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf#page=12"
+    },
+    {
+      "source": "Iran’s mission to the IAEA",
+      "published": "2026-11-18",
+      "title": "Najafi’s response to the Board on inspection access, via Iran Watch",
+      "url": "https://www.iranwatch.org/library/governments/iran/ministry-foreign-affairs/ambassador-najafi-statement-iaea-bog"
     },
     {
       "source": "Iran, China and Russia",
@@ -103,6 +184,12 @@
       "url": "https://mofa.gov.qa/en/latest-articles/statements/joint-communiqu%C3%A9-of-the-twelfth-session-of-the-supreme-strategic-committee-between-the-state-of-qatar-the-and-republic-of-t%C3%BCrkiye"
     },
     {
+      "source": "Iraq and Iran",
+      "published": "2026-07-23",
+      "title": "Road freight agreement and rail plans, via Al-Monitor",
+      "url": "https://www.al-monitor.com/originals/2026/07/iraq-deepens-iran-ties-days-after-us-investment-push"
+    },
+    {
       "source": "White House",
       "published": "2026-03-12",
       "title": "Statements on US military objectives",
@@ -110,8 +197,10 @@
     }
   ],
   "gaps": [
-    "The IAEA report documents access at Bushehr. The status of the enriched uranium stockpile remains unverified.",
-    "The December 24 UKMTO notices do not identify who was responsible for the strikes off Oman.",
-    "Quarterly oil estimates cannot establish 30 consecutive days of disruption. Public tracking misses some ships."
+    "The December 24 strikes off Oman remain unattributed in the notices reviewed. JMIC reports continued Iranian interference, but individual attackers remain unidentified and claims of mine damage lack confirmation.",
+    "Assisted crossings cover only part of shipping. The available oil estimates do not establish 30 consecutive days below the monitor’s threshold.",
+    "I could not verify a final agreement or shipments under the proposed UN fertilizer arrangement, or a lasting concession to Iran in return for passage.",
+    "The latest IAEA report I could verify left the size and location of Iran’s enriched uranium stockpile uncertain. Access beyond Bushehr remains unresolved.",
+    "Current weapons output, nationwide trade volumes and implementation of Iraq’s transport agreements remain uncertain."
   ]
 }

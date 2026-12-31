@@ -16,5 +16,22 @@
       { "label": "Iranian GDP", "url": "https://mobil.aa.com.tr/en/economy/iran-s-economy-contracts-108-in-1st-half-of-iranian-calendar-year-amid-war-us-sanctions/4163028" },
       { "label": "Nuclear inspections", "url": "https://www.iranwatch.org/sites/default/files/iaea-gov-2026-63.pdf#page=12" }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "lead": "Iran still appears weaker overall than before the war, though new reporting suggests its military retained more weapons than US officials publicly acknowledged.",
+    "paragraphs": [
+      "According to the Washington Post, US intelligence estimated in May that Iran still had over 70% of its prewar stock of missiles and mobile launchers. Officials described underground rebuilding but said production remained below prewar levels. Current stocks are uncertain.",
+      "The Joint Maritime Information Center counted 22 vessels struck in the Strait of Hormuz in its December tally and 157 US-assisted crossings over December 27–30. The attacks have made passage dangerous, but shipping continues.",
+      "Tehran still seeks sanctions relief. I found no lasting concession tied to shipping pressure. Iran reported higher export values to Turkey and Oman, but the extent of any wider trade recovery remains unclear."
+    ],
+    "sources": [
+      { "label": "US intelligence estimates", "url": "https://www.washingtonpost.com/national-security/interactive/2026/12/30/inside-trumps-deceptive-war-iran/" },
+      { "label": "Hormuz incidents and crossings", "url": "https://www.ukmto.org/-/media/ukmto/products/update-127-jmic-advisory-31-dec.pdf?rev=b0f6f546dbb547918393696e5a1ca8dc#page=3" },
+      { "label": "Terms for talks", "url": "https://mobil.aa.com.tr/en/middle-east/iran-says-direct-talks-with-us-meaningless-without-addressing-sanctions/4173462" },
+      { "label": "US sanctions", "url": "https://home.treasury.gov/news/press-releases/sb0723" },
+      { "label": "Export values", "url": "https://iranmadex.com/en/articles/irans-exports-to-turkiye-and-oman-rise-22-and-24-respectively" },
+      { "label": "Earlier economic losses", "url": "https://mobil.aa.com.tr/en/economy/iran-s-economy-contracts-108-in-1st-half-of-iranian-calendar-year-amid-war-us-sanctions/4163028" }
+    ]
   }
 ]
